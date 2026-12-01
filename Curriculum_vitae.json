@@ -115,7 +115,7 @@
 		"Redux", "SQL Stream Store", "NServiceBus", "Nhibernate", "Entity framework", "Dapper", "sass", "less", "grunt", "Castle Monorail(MVC)", "Castle Windsor(DI)", "POS for .Net",
 		"Linux", "Windows", "Mac OSX", "Android", "MySql", "Maria DB", "MS SQL", "Docker", "Fishshell", "AWS", 
 		"DevOps", "CI/CD", "TeamCity", "Github actions", "Azure DevOps", "Octopus deploy",  
-		"Git", "TDD", "Software craft-journeyman", "agile", "scrum", "kanban", "SOLID", "Domain Driven Design", "Hexagonal architecture", "Event sourcing", "Coaching"
+		"Git", "TDD", "Software craft-journeyman", "agile", "scrum", "kanban", "SOLID", "RESTful web services", "Domain Driven Design", "Hexagonal architecture", "Event sourcing", "Coaching"
 	],
 	"Communities and events" : {
 		"Participated" : [
