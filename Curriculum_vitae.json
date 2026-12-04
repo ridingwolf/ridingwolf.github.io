@@ -33,8 +33,8 @@
 			"Company" : "Wit-Gele Kruis (Oost-Vlaanderen)",
 			"Period" : "December 2025 - December 2026",
 			"Function" : "Developer (full stack)",
-			"Stack" : [".Net core", ".Net framework", "C#", "Win-forms", "Blazor", "Entity framework", "Dapper", "MS SQL", "RESTful web services", "CI/CD", "DevOps", "Octopus deploy", "Azure DevOps", "scrum"],
-			"Description headline" : "Maintaining and bridging the legacy platform with new functionality until the new platform is rolled out",
+			"Stack" : [".Net core", ".Net framework", "C#", "Win-forms", "Blazor", "Entity framework", "Dapper", "MS SQL", "RESTful web services", "CI/CD", "DevOps", "Octopus deploy", "Azure DevOps", "scrum", "agentic AI", "Claude/Claude code"],
+			"Description headline" : "Maintaining and bridging the legacy platform with new functionality until the new platform is rolled out. Lift-and-shift deployment van Octopus deploy naar Azure devOps met agentic AI",
 			"Description" : "Responsibilities include implementation of new features, improving performance, technical analysis."
 		},
 		{
