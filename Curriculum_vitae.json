@@ -41,7 +41,7 @@
 			"Company" : "Sirus | Synersec",
 			"Period" : "May 2023 - March 2025",
 			"Function" : "Developer (full stack)",
-			"Stack" : [".Net core", "C#", "Typescript", "Angular", "Nhibernate", "Dapper", "MS SQL", "RESTful web services", "CI/CD", "DevOps", "Octopus deploy", "scrum", "kanban", "TDD", "Coaching"],
+			"Stack" : [".Net core", "C#", "Typescript", "Angular", "Nhibernate", "Dapper", "MS SQL", "RESTful web services", "CI/CD", "DevOps", "Octopus deploy", "Azure DevOps", "scrum", "kanban", "TDD", "Coaching"],
 			"Description headline" : "Expanding the web platform for managing sectorial premiums & pensions for the food industry.",
 			"Description" : "Responsibilities included implementation of new features, improving performance, mentoring less experienced team members, validating and aligning business requests with the infrastructure."
 		},
