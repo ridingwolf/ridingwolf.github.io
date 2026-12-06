@@ -1,5 +1,5 @@
 {
-	"Personal Summary" : {
+	"Personal summary" : {
 		"Name" : "Wouter De Rijck",
 		"Address" : "Wetteren, Belgium, Europe, Earth",
 		"Birth" : {
@@ -16,7 +16,7 @@
 			"Completed" : "June 2000"
 		},
 		{
-			"Content" : ".Net developer",
+			"Content" : ".NET developer",
 			"Certification" : "Job training",
 			"Institute" : "VDAB Wevelgem",
 			"Completed" : "October 2009"
@@ -33,9 +33,9 @@
 			"Company" : "Wit-Gele Kruis (Oost-Vlaanderen)",
 			"Period" : "December 2025 - December 2026",
 			"Function" : "Developer (full stack)",
-			"Description headline" : "Maintaining and bridging the legacy platform with new functionality until the new platform is rolled out",
-			"Description" : "Responsibilities include implementation of new features, improving performance, technical analysis. Moved deployment from Octopus deploy naar Azure devOps using agentic AI.",
-			"Technologies" : [".Net core", ".Net framework", "C#", "Win-forms", "Blazor", "Entity framework", "Dapper", "Stored procedures", "MS SQL", "Octopus deploy", "Azure DevOps"],
+			"Description headline" : "Maintaining and bridging the legacy platform with new functionality until the new platform is rolled out.",
+			"Description" : "Responsibilities include implementation of new features, improving performance, technical analysis. Moved deployment from Octopus Deploy to Azure DevOps using agentic AI.",
+			"Technologies" : [".NET Core", ".NET Framework", "C#", "WinForms", "Blazor", "Entity Framework", "Dapper", "Stored procedures", "MS SQL", "Octopus Deploy", "Azure DevOps"],
 			"Methodologies" : ["RESTful web services", "CI/CD", "devops", "agentic AI", "scrum"]
 		},
 		{
@@ -44,7 +44,7 @@
 			"Function" : "Developer (full stack)",
 			"Description headline" : "Expanding the web platform for managing sectorial premiums & pensions for the food industry.",
 			"Description" : "Responsibilities included implementation of new features, improving performance, mentoring less experienced team members, validating and aligning business requests with the infrastructure.",
-			"Technologies" : [".Net core", "C#", "Typescript", "Angular", "Nhibernate", "Dapper", "MS SQL", "Octopus deploy", "Azure DevOps"],
+			"Technologies" : [".NET Core", "C#", "TypeScript", "Angular", "NHibernate", "Dapper", "MS SQL", "Octopus Deploy", "Azure DevOps"],
 			"Methodologies" : ["RESTful web services", "CI/CD", "devops", "scrum", "kanban", "coaching"]
 		},
 		{
@@ -53,7 +53,7 @@
 			"Function" : "Technical lead/Architect",
 			"Description headline" : "Digitalizing the catalog & management systems for employee trainings in the construction sector.",
 			"Description" : "Building a web platform that is accessible for registered companies, with backend integration for managing the content and integrating with existing applications. Responsibilities included supporting the team with technical and design decisions, mentoring less experienced team members, and contributing to the implementation of new features.",
-			"Technologies" : [".Net core", "C#", "Typescript", "Angular", "Entity framework", "NServiceBus", "MS SQL", "Azure DevOps"],
+			"Technologies" : [".NET Core", "C#", "TypeScript", "Angular", "Entity Framework", "NServiceBus", "MS SQL", "Azure DevOps"],
 			"Methodologies" : ["RESTful web services", "CI/CD", "devops", "scrum", "coaching"]
 		},
 		{
@@ -67,41 +67,41 @@
 			"Company" : "Informatie Vlaanderen",
 			"Period" : "March 2018 - March 2021",
 			"Function" : "Developer",
-			"Description" : "Moving the 'building & address registry' from a single database with many services directly accessing the database, to a maintainable distributed event-sourced system with managed APIs",
+			"Description" : "Moving the 'building & address registry' from a single database with many services directly accessing the database, to a maintainable distributed event-sourced system with managed APIs.",
 			"Project source" : "https://github.com/search?q=topic%3Abase-registries&type=repositories",
-			"Technologies" : [".Net core", "C#", "F#", "Vue.js", "Entity framework", "SQL Stream Store", "MS SQL", "AWS", "Docker", "Github actions"],
+			"Technologies" : [".NET Core", "C#", "F#", "Vue.js", "Entity Framework", "SQL Stream Store", "MS SQL", "AWS", "Docker", "GitHub Actions"],
 			"Methodologies" : ["event sourcing", "RESTful web services", "CI/CD", "devops", "scrum"]
 		},
 		{
 			"Company" : "Small Town Heroes",
 			"Period" : "September 2017 - March 2018",
 			"Function" : "Developer",
-			"Description" : "Building the new version of the 'Studio 100 Go' app and website",
-			"Technologies" : ["Node.js", "Javascript", "Objective-C", "Java(Android)", "React native", "Docker"],
+			"Description" : "Building the new version of the 'Studio 100 Go' app and website.",
+			"Technologies" : ["Node.js", "JavaScript", "Objective-C", "Java (Android)", "React Native", "Docker"],
 			"Methodologies" : ["CI/CD", "devops"]
 		},
 		{
 			"Company" : "Aaltra",
 			"Period" : "November 2016 - September 2017",
 			"Function" : "Developer (full stack)",
-			"Description" : "Creating a configuration tooling for Daikin heat-pump systems",
-			"Technologies" : [".Net framework", "C#", "Javascript", "Swift", "Dapper", "MS SQL", "less", "grunt"],
+			"Description" : "Creating a configuration tooling for Daikin heat-pump systems.",
+			"Technologies" : [".NET Framework", "C#", "JavaScript", "Swift", "Dapper", "MS SQL", "Less", "Grunt"],
 			"Methodologies" : ["RESTful web services"]
 		},
 		{
 			"Company" : "iChoosr",
 			"Period" : "August 2011 - October 2016",
 			"Function" : "Developer (full stack)",
-			"Description" : "Maintaining and expanding the Groupbuying platform with direct feedback from the business",
-			"Technologies" : [".Net framework", "Node.js", "C#", "Javascript", "NVelocity", "Spark view engine", "Castle Monorail(MVC)", "Castle Windsor(DI)", "Nhibernate", "MySql", "Maria DB", "sass", "Rake", "TeamCity"],
+			"Description" : "Maintaining and expanding the Groupbuying platform with direct feedback from the business.",
+			"Technologies" : [".NET Framework", "Node.js", "C#", "JavaScript", "NVelocity", "Spark View Engine", "Castle MonoRail (MVC)", "Castle Windsor (DI)", "NHibernate", "MySQL", "MariaDB", "Sass", "Rake", "TeamCity"],
 			"Methodologies" : ["RESTful web services", "CI/CD", "scrum", "coaching"]
 		},
 		{
 			"Company" : "MMPCS",
 			"Period" : "January 2010 - July 2011",
 			"Function" : "Junior Developer",
-			"Description" : "Backoffice & POS systems for B-segment retail",
-			"Technologies" : [".Net framework", "VB.Net", "C#", "WPF", "Win-forms", "POS for .Net", "ADO .Net", "Stored procedures", "MS SQL"]
+			"Description" : "Backoffice & POS systems for B-segment retail.",
+			"Technologies" : [".NET Framework", "VB.NET", "C#", "WPF", "WinForms", "POS for .NET", "ADO.NET", "Stored procedures", "MS SQL"]
 		},
 		{
 			"Company" : "Ketten Wulf, Dep. Dyna Chains",
@@ -116,12 +116,12 @@
 		{ "Language" : "English" , "Level" : "very good"},
 		{ "Language" : "French" , "Level" : "rusty"}
 	],
-	"General Skills and technologies" : [
+	"General skills and technologies" : [
 		"HTML", "CSS", "Scratch", "React", "Redux", "Git",
-		"Windows", "Linux", "Mac OSX", "Android", "iOS",
-		"Bash", "Fishshell", "PowerShell", "Claude/Claude Code",
+		"Windows", "Linux", "macOS", "Android", "iOS",
+		"Bash", "fish shell", "PowerShell", "Claude/Claude Code",
 		"Jira", "AgileZen", "Confluence", "Notion", "Miro", "Enterprise Architect", 
-		"software craft", "agile workflows", "TDD", "BDD", "SOLID", "Domain Driven Design", "Hexagonal architecture", "Event Storming"
+		"software craft", "agile workflows", "TDD", "BDD", "SOLID", "domain driven design (DDD)", "hexagonal architecture", "EventStorming"
 	],
 	"Communities and events" : {
 		"Participated" : [

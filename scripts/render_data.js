@@ -26,7 +26,7 @@ function loadResumeData(callback) {
 function setPageTitle(data){
 	document
 		.getElementsByTagName('title')[0]
-		.innerHTML += ' - ' + data['Personal Summary']['Name'];
+		.innerHTML += ' - ' + data['Personal summary']['Name'];
 }
 
 function render(data){
