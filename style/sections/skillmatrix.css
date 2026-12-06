@@ -47,7 +47,7 @@
 }
 
 .section.skill-matrix .matrix-row .duration {
-	flex: 0 0 2em;
+	flex: 0 0 3em;
 	text-align: right;
 }
 
@@ -57,4 +57,8 @@
 .section.skill-matrix .matrix-rows,
 .section.skill-matrix .matrix-row {
 	float: none;
+}
+
+.section.skill-matrix .matrix-row.hidden-skill {
+	display: none;
 }

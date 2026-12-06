@@ -22,6 +22,7 @@
 				"UI (web, combined)" : ["Angular", "Blazor", "Vue.js", "NVelocity", "Spark View Engine"],
 				"UI (windows, combined)" : ["WinForms", "WPF"]
 			}
-		}
+		},
+		"hiddenSkills": ["Castle Windsor (DI)"]
 	}
 }

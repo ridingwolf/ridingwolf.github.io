@@ -29,6 +29,10 @@ function formatSkillMatrix(matrix, metaData){
     const barMonths = months => Math.min(months, maximumMonths);
     const longest = Math.max(1, ...Object.values(matrix).flat().map(({ months }) => barMonths(months)));
 
+    // the skills in skillMatrix.hiddenSkills stay in the page, but are not shown on screen or in print
+    const hiddenSkills = (((metaData || {}).skillMatrix || {}).hiddenSkills || []).map(name => name.toLowerCase());
+    const isHidden = name => hiddenSkills.includes(name.toLowerCase());
+
     return createElements(matrix, group => createDiv(
         createDiv(group, { class: 'matrix-group-name' }) +
         createDiv(
@@ -39,7 +43,7 @@ function formatSkillMatrix(matrix, metaData){
                     createHtmlTag('span', '', { style: `width: ${Math.round(barMonths(months) / longest * 100)}%` }),
                     { class: 'bar' }) +
                 createHtmlTag('span', formatSkillDuration(months, durationSettings), { class: 'duration' }),
-                { class: 'matrix-row' }
+                { class: isHidden(name) ? 'matrix-row hidden-skill' : 'matrix-row' }
             )),
             { class: 'matrix-rows' }
         ),
