@@ -23,6 +23,6 @@
 				"UI (windows, combined)" : ["WinForms", "WPF"]
 			}
 		},
-		"hiddenSkills": ["Castle Windsor (DI)"]
+		"hiddenSkills": ["Castle Windsor (DI)", "Scratch", "POS for .NET", "Spark View Engine", "MariaDB", "AgileZen"]
 	}
 }
