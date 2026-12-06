@@ -1,7 +1,7 @@
 import { formatSectionHeader, formatData } from './formatters.js'
 import { createHtmlTag, createDiv, createElements } from './htmlRendering.js'
 import { renderCameraIcon } from './svgAssets.js';
-import { getSkillMatrixSectionName } from './skillMatrix.js';
+import { getGeneralSkillsSectionName, getSkillMatrixSectionName } from './skillMatrix.js';
 
 // the settings come from skillMatrix.duration in the meta data:
 // - a duration above maximumRelevantNumberOfYears is shown as that number of years with a plus
@@ -24,7 +24,10 @@ function formatSkillDuration(months, { roundToYearsAboveNumberOfMonths, maximumR
 
 function formatSkillMatrix(matrix, metaData){
     const durationSettings = ((metaData || {}).skillMatrix || {}).duration || {};
-    const longest = Math.max(1, ...Object.values(matrix).flat().map(({ months }) => months));
+    // the bars stop at maximumRelevantNumberOfYears, everything above it gets a full bar
+    const maximumMonths = durationSettings.maximumRelevantNumberOfYears > 0 ? durationSettings.maximumRelevantNumberOfYears * 12 : Infinity;
+    const barMonths = months => Math.min(months, maximumMonths);
+    const longest = Math.max(1, ...Object.values(matrix).flat().map(({ months }) => barMonths(months)));
 
     return createElements(matrix, group => createDiv(
         createDiv(group, { class: 'matrix-group-name' }) +
@@ -33,7 +36,7 @@ function formatSkillMatrix(matrix, metaData){
                 createHtmlTag('span', name, { class: 'skill' }) +
                 createHtmlTag(
                     'span',
-                    createHtmlTag('span', '', { style: `width: ${Math.round(months / longest * 100)}%` }),
+                    createHtmlTag('span', '', { style: `width: ${Math.round(barMonths(months) / longest * 100)}%` }),
                     { class: 'bar' }) +
                 createHtmlTag('span', formatSkillDuration(months, durationSettings), { class: 'duration' }),
                 { class: 'matrix-row' }
@@ -42,6 +45,11 @@ function formatSkillMatrix(matrix, metaData){
         ),
         { class: 'matrix-group' }
     ));
+}
+
+// every general skill is an object with a type and periods, only the names are shown
+function formatGeneralSkills(skills){
+    return formatData(Object.keys(skills || {}));
 }
 
 const sectionFormatters = [
@@ -56,6 +64,10 @@ const sectionFormatters = [
     {
         canFormat: (section, metaData) => section !== undefined && section === getSkillMatrixSectionName(metaData),
         formatContent: formatSkillMatrix,
+    },
+    {
+        canFormat: (section, metaData) => section !== undefined && section === getGeneralSkillsSectionName(metaData),
+        formatContent: formatGeneralSkills,
     }
 ]
 

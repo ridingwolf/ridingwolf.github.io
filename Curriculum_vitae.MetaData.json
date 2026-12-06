@@ -1,5 +1,8 @@
 {
 	"monthNames" : ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"],
+	"generalSkills" : {
+		"sectionName" : "General skills and technologies"
+	},
 	"skillMatrix" : {
 		"sectionName" : "Skill matrix",
 		"skillGroups" : ["Technologies", "Methodologies"],
@@ -16,8 +19,8 @@
 		},
 		"combinedSkills" : {
 			"Technologies" : {
-				"UI (combined, web)" : ["Angular", "Blazor", "Vue.js", "NVelocity", "Spark View Engine"],
-				"UI (combined, windows)" : ["WinForms", "WPF"]
+				"UI (web, combined)" : ["Angular", "Blazor", "Vue.js", "NVelocity", "Spark View Engine"],
+				"UI (windows, combined)" : ["WinForms", "WPF"]
 			}
 		}
 	}

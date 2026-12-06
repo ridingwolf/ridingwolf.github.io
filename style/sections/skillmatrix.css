@@ -29,7 +29,7 @@
 }
 
 .section.skill-matrix .matrix-row .skill {
-	flex: 0 0 11em;
+	flex: 0 0 15em;
 }
 
 .section.skill-matrix .matrix-row .bar {
@@ -47,7 +47,7 @@
 }
 
 .section.skill-matrix .matrix-row .duration {
-	flex: 0 0 4.5em;
+	flex: 0 0 2em;
 	text-align: right;
 }
 

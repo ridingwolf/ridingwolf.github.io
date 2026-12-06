@@ -110,13 +110,36 @@
 		}
 
 	],
-	"General skills and technologies" : [
-		"HTML", "CSS", "Scratch", "React", "Redux", "Git",
-		"Windows", "Linux", "macOS", "Android", "iOS",
-		"Bash", "fish shell", "PowerShell", "Claude/Claude Code",
-		"Jira", "AgileZen", "Confluence", "Notion", "Miro", "Enterprise Architect", 
-		"software craft", "agile workflows", "TDD/BDD", "SOLID", "domain driven design (DDD)", "hexagonal architecture", "EventStorming"
-	],
+	"General skills and technologies" : {
+		"HTML" : { "Type" : "Technologies", "Periods" : ["August 2011 - present"] },
+		"CSS" : { "Type" : "Technologies", "Periods" : ["August 2011 - present"] },
+		"Scratch" : { "Type" : "Technologies", "Periods" : ["September 2018 - March 2020"] },
+		"React" : { "Type" : "Technologies", "Periods" : ["March 2018 - June 2018"] },
+		"Redux" : { "Type" : "Technologies", "Periods" : ["September 2017 - June 2018"] },
+		"Git" : { "Type" : "Technologies", "Periods" : ["January 2012 - present"] },
+		"Windows" : { "Type" : "Technologies", "Periods" : ["January 2010 - present"] },
+		"Linux" : { "Type" : "Technologies", "Periods" : ["January 2016 - December 2016", "May 2023 - present"] },
+		"macOS" : { "Type" : "Technologies", "Periods" : ["November 2016 - September 2017"] },
+		"Android" : { "Type" : "Technologies", "Periods" : ["November 2016 - September 2017"] },
+		"iOS" : { "Type" : "Technologies", "Periods" : ["November 2016 - September 2017"] },
+		"Bash" : { "Type" : "Technologies", "Periods" : ["August 2011 - present"] },
+		"fish shell" : { "Type" : "Technologies", "Periods" : ["August 2015 - July 2016"] },
+		"PowerShell" : { "Type" : "Technologies", "Periods" : ["May 2023 - present"] },
+		"Claude/Claude Code" : { "Type" : "Technologies", "Periods" : ["November 2026 - present"] },
+		"Jira" : { "Type" : "Technologies", "Periods" : ["March 2018 - March 2021", "February 2026 - December 2026"] },
+		"AgileZen" : { "Type" : "Technologies", "Periods" : ["January 2012 - October 2016"] },
+		"Confluence" : { "Type" : "Technologies", "Periods" : ["March 2018 - March 2021", "February 2026 - December 2026"] },
+		"Notion" : { "Type" : "Technologies", "Periods" : ["May 2021 - February 2022"] },
+		"Miro" : { "Type" : "Technologies", "Periods" : ["January 2022 - present"] },
+		"Enterprise Architect" : { "Type" : "Technologies", "Periods" : ["January 2026 - November 2026"] },
+		"software craft" : { "Type" : "Methodologies", "Periods" : ["January 2012 - present"] },
+		"agile workflows" : { "Type" : "Methodologies", "Periods" : ["August 2011 - present"] },
+		"TDD/BDD" : { "Type" : "Methodologies", "Periods" : ["August 2011 - present"] },
+		"SOLID" : { "Type" : "Methodologies", "Periods" : ["August 2011 - present"] },
+		"domain driven design (DDD)" : { "Type" : "Methodologies", "Periods" : ["March 2022 - present"] },
+		"hexagonal architecture" : { "Type" : "Methodologies", "Periods" : ["March 2022 - present"] },
+		"EventStorming" : { "Type" : "Methodologies", "Periods" : ["June 2026 - present"] }
+	},
 	"Photography" : ["Event/Documentary", "Business portraits", "Custom prints"],
 	"Languages" : [
 		{ "Language" : "Dutch" , "Level" : "native"},
