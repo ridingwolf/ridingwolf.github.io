@@ -115,7 +115,7 @@
 		"Windows", "Linux", "macOS", "Android", "iOS",
 		"Bash", "fish shell", "PowerShell", "Claude/Claude Code",
 		"Jira", "AgileZen", "Confluence", "Notion", "Miro", "Enterprise Architect", 
-		"software craft", "agile workflows", "TDD", "BDD", "SOLID", "domain driven design (DDD)", "hexagonal architecture", "EventStorming"
+		"software craft", "agile workflows", "TDD/BDD", "SOLID", "domain driven design (DDD)", "hexagonal architecture", "EventStorming"
 	],
 	"Photography" : ["Event/Documentary", "Business portraits", "Custom prints"],
 	"Languages" : [

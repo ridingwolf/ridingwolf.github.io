@@ -11,17 +11,28 @@ import { formatSection } from './formatters.js';
 import initializeBehaviours from './behaviour.js';
 import { addSkillMatrix } from './skillMatrix.js';
 
-function loadResumeData(callback) {
+// when a fallback is given it is used when the file can't be loaded, otherwise the callback is never called
+function loadJson(url, callback, fallback) {
 	// nicked from http://codepen.io/KryptoniteDove/post/load-json-file-locally-using-pure-javascript
     var request = new XMLHttpRequest();
     request.overrideMimeType("application/json");
-    request.open('GET', '/Curriculum_vitae.json', true); 
+    request.open('GET', url, true); 
     request.onreadystatechange = function () {
-          if (request.readyState == 4 && request.status == "200") {
+        if (request.readyState != 4)
+            return;
+
+        if (request.status == "200")
             callback(JSON.parse(request.responseText));
-        }
+        else if (fallback !== undefined)
+            callback(fallback);
     };
     request.send(null);  
+}
+
+function loadResumeData(callback) {
+	loadJson('/Curriculum_vitae.json', function (data) {
+		loadJson('/Curriculum_vitae.MetaData.json', function (metaData) { callback(data, metaData); }, {});
+	});
 }
 
 function setPageTitle(data){
@@ -30,13 +41,13 @@ function setPageTitle(data){
 		.innerHTML += ' - ' + data['Personal summary']['Name'];
 }
 
-function render(data){
+function render(data, metaData){
 	var resume = document.getElementById('loading-screen');
 	resume.setAttribute('id', 'resume')
 	resume.innerHTML = 
 		createHtmlTag('a', renderStamp(), { href: 'https://wolfcraft.io', class: 'home-link' }) +
 		createHtmlTag('h1', 'Curriculum vitae') + 
-		createElements(data, sectionName => formatSection(sectionName, data[sectionName], getCustomFormattersForSection(sectionName))) +
+		createElements(data, sectionName => formatSection(sectionName, data[sectionName], getCustomFormattersForSection(sectionName, metaData))) +
 		renderPrintIcon(['behaviour-not-defined']);
 
 	initializeBehaviours();
@@ -59,13 +70,13 @@ function showErrorMessage(message){
 }
 
 (function automaticloading(){
-	loadResumeData(function processData(data){
+	loadResumeData(function processData(data, metaData){
 		try{
 			setPageTitle(data);
 			if(usesInternetExploder())
 				showErrorMessage('This site is not supported in Internet Explorer. <br/><br/>Please upgrade to <em>Microsoft Edge</em> or use a <em>different browser</em> to view this content.');
 			else
-				render(addSkillMatrix(data));
+				render(addSkillMatrix(data, metaData), metaData);
 		} catch (exception) {
 			var errorMessage = 'Something went wrong.<br/><br/>' + 
 								'Please <a href="https://github.com/ridingwolf/ridingwolf.github.io/issues">log the issue</a>, so I can fix it.<br/><br/>' +

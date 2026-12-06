@@ -1,0 +1,20 @@
+{
+	"monthNames" : ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"],
+	"skillMatrix" : {
+		"sectionName" : "Skill matrix",
+		"skillGroups" : ["Technologies", "Methodologies"],
+		"durationCorrectionsInMonths" : {
+			"agentic AI" : -11,
+			"Vue.js" : -25,
+			"F#" : -25,
+			"data streaming" : -25,
+			"Node.js" : -36
+		},
+		"combinedSkills" : {
+			"Technologies" : {
+				"UI (combined, web)" : ["Angular", "Blazor", "Vue.js", "NVelocity", "Spark View Engine"],
+				"UI (combined, windows)" : ["WinForms", "WPF"]
+			}
+		}
+	}
+}

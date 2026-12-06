@@ -1,7 +1,7 @@
 import { formatSectionHeader } from './formatters.js'
 import { createHtmlTag, createDiv, createElements } from './htmlRendering.js'
 import { renderCameraIcon } from './svgAssets.js';
-import { skillMatrixSectionName } from './skillMatrix.js';
+import { getSkillMatrixSectionName } from './skillMatrix.js';
 
 // anything over 1y 6m is shown in full years, rounded up
 function formatDuration(months){
@@ -48,14 +48,14 @@ const sectionFormatters = [
                 { href : 'https://photography.wolfcraft.io', target: '_blank' }))
     },
     {
-        canFormat: section => section === skillMatrixSectionName,
+        canFormat: (section, metaData) => section !== undefined && section === getSkillMatrixSectionName(metaData),
         formatContent: formatSkillMatrix,
     }
 ]
 
-function findFormatter(sectionName, formatterName) {
+function findFormatter(sectionName, formatterName, metaData) {
     const formatters = sectionFormatters
-        .filter(({ canFormat = () => false }) => canFormat(sectionName))
+        .filter(({ canFormat = () => false }) => canFormat(sectionName, metaData))
         .map(sectionFormatter => sectionFormatter[formatterName])
         .filter(formatter => formatter !== undefined);
 
@@ -65,9 +65,9 @@ function findFormatter(sectionName, formatterName) {
     return formatters[0];
 }
 
-function getCustomFormattersForSection(sectionName) {
+function getCustomFormattersForSection(sectionName, metaData) {
     return ['formatHeader', 'formatContent'].reduce((customFormatters, formatterName) => {
-        const formatter = findFormatter(sectionName, formatterName);
+        const formatter = findFormatter(sectionName, formatterName, metaData);
         return formatter ? { ...customFormatters, [formatterName]: formatter } : customFormatters;
     }, {});
 }
