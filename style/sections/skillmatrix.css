@@ -1,0 +1,60 @@
+.section.skill-matrix {
+	width: 100%;
+}
+
+.section.skill-matrix .matrix-group {
+	clear: both;
+	box-sizing: border-box;
+	width: 100%;
+	margin: 0.2em 0 0.8em;
+	padding: 0 0.4em;
+}
+
+.section.skill-matrix .matrix-group-name {
+	font-style: italic;
+	margin-bottom: 0.2em;
+}
+
+.section.skill-matrix .matrix-rows {
+	columns: 2;
+	column-gap: 2em;
+	font-size: 0.8em;
+}
+
+.section.skill-matrix .matrix-row {
+	display: flex;
+	align-items: center;
+	gap: 0.6em;
+	break-inside: avoid;
+}
+
+.section.skill-matrix .matrix-row .skill {
+	flex: 0 0 11em;
+}
+
+.section.skill-matrix .matrix-row .bar {
+	flex: 1 1 auto;
+	height: 0.6em;
+}
+
+.section.skill-matrix .matrix-row .bar span {
+	display: block;
+	height: 100%;
+	min-width: 2px;
+	background-color: var(--main-color);
+	-webkit-print-color-adjust: exact;
+	print-color-adjust: exact;
+}
+
+.section.skill-matrix .matrix-row .duration {
+	flex: 0 0 4.5em;
+	text-align: right;
+}
+
+/* the paper look floats every div, the matrix needs regular block flow */
+.section.skill-matrix .matrix-group,
+.section.skill-matrix .matrix-group-name,
+.section.skill-matrix .matrix-rows,
+.section.skill-matrix .matrix-row {
+	float: none;
+}

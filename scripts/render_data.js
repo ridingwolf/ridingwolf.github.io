@@ -9,6 +9,7 @@ import {
 import { getCustomFormattersForSection } from './customFormatters.js';
 import { formatSection } from './formatters.js';
 import initializeBehaviours from './behaviour.js';
+import { addSkillMatrix } from './skillMatrix.js';
 
 function loadResumeData(callback) {
 	// nicked from http://codepen.io/KryptoniteDove/post/load-json-file-locally-using-pure-javascript
@@ -64,7 +65,7 @@ function showErrorMessage(message){
 			if(usesInternetExploder())
 				showErrorMessage('This site is not supported in Internet Explorer. <br/><br/>Please upgrade to <em>Microsoft Edge</em> or use a <em>different browser</em> to view this content.');
 			else
-				render(data);
+				render(addSkillMatrix(data));
 		} catch (exception) {
 			var errorMessage = 'Something went wrong.<br/><br/>' + 
 								'Please <a href="https://github.com/ridingwolf/ridingwolf.github.io/issues">log the issue</a>, so I can fix it.<br/><br/>' +

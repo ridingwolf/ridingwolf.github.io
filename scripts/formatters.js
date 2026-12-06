@@ -108,9 +108,9 @@ function formatSectionHeader(sectionName){
 }
 
 function formatSection(sectionName, sectionData, customFormatters = {}){
-	const { formatHeader = formatSectionHeader } = customFormatters;
+	const { formatHeader = formatSectionHeader, formatContent = formatData } = customFormatters;
 	return createDiv(
-		formatHeader(sectionName) + formatData(sectionData),
+		formatHeader(sectionName) + formatContent(sectionData),
 		{ class: `section ${formatClassName(sectionName)}` }
 	);
 }

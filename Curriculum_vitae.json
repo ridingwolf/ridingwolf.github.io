@@ -69,7 +69,7 @@
 			"Function" : "Developer",
 			"Description" : "Moving the 'building & address registry' from a single database with many services directly accessing the database, to a maintainable distributed event-sourced system with managed APIs.",
 			"Project source" : "https://github.com/search?q=topic%3Abase-registries&type=repositories",
-			"Technologies" : [".NET Core", "C#", "F#", "Vue.js", "Entity Framework", "SQL Stream Store", "MS SQL", "AWS", "Docker", "GitHub Actions"],
+			"Technologies" : [".NET Core", "C#", "F#", "Vue.js", "Entity Framework", "SQL Stream Store", "MS SQL", "AWS", "Docker", "GitHub Actions", "data streaming"],
 			"Methodologies" : ["event sourcing", "RESTful web services", "CI/CD", "devops", "scrum"]
 		},
 		{
@@ -110,12 +110,6 @@
 		}
 
 	],
-	"Photography" : ["Event/Documentary", "Business portraits", "Custom prints"],
-	"Languages" : [
-		{ "Language" : "Dutch" , "Level" : "native"},
-		{ "Language" : "English" , "Level" : "very good"},
-		{ "Language" : "French" , "Level" : "rusty"}
-	],
 	"General skills and technologies" : [
 		"HTML", "CSS", "Scratch", "React", "Redux", "Git",
 		"Windows", "Linux", "macOS", "Android", "iOS",
@@ -123,6 +117,13 @@
 		"Jira", "AgileZen", "Confluence", "Notion", "Miro", "Enterprise Architect", 
 		"software craft", "agile workflows", "TDD", "BDD", "SOLID", "domain driven design (DDD)", "hexagonal architecture", "EventStorming"
 	],
+	"Photography" : ["Event/Documentary", "Business portraits", "Custom prints"],
+	"Languages" : [
+		{ "Language" : "Dutch" , "Level" : "native"},
+		{ "Language" : "English" , "Level" : "very good"},
+		{ "Language" : "French" , "Level" : "rusty"}
+	],
+
 	"Communities and events" : {
 		"Participated" : [
 			"Codefreeze", "Software craft open space", "Openhack Antwerp", "Code retreat", "SoCraTes (Be, UK, De, Ca, Fr)",
