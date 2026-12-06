@@ -16,25 +16,32 @@
 }
 
 .section.skill-matrix .matrix-rows {
-	columns: 2;
+	columns: 3;
 	column-gap: 2em;
 	font-size: 0.8em;
 }
 
 .section.skill-matrix .matrix-row {
+	position: relative;
 	display: flex;
-	align-items: center;
+	align-items: baseline;
 	gap: 0.6em;
+	padding-bottom: 3px;
+	margin-bottom: 2px;
 	break-inside: avoid;
 }
 
 .section.skill-matrix .matrix-row .skill {
-	flex: 0 0 15em;
+	flex: 1 1 auto;
 }
 
+/* the bar is drawn as an underline below the skill, its length shows the duration */
 .section.skill-matrix .matrix-row .bar {
-	flex: 1 1 auto;
-	height: 0.6em;
+	position: absolute;
+	left: 0;
+	bottom: 0;
+	width: 100%;
+	height: 2px;
 }
 
 .section.skill-matrix .matrix-row .bar span {
