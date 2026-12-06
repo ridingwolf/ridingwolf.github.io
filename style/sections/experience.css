@@ -11,9 +11,8 @@
 	float: right;
 }
 
-.section.experience .object .object-property:nth-child(4) {
+.section.experience .object .object-property:nth-child(n+4) {
 	clear: left;
-	width: 75%;
 }
 
 .section.experience .function::before {
@@ -25,9 +24,14 @@
 	margin: 0.2em 0.4em;
 }
 
-.section.experience .stack {
+.section.experience .technologies,
+.section.experience .methodologies {
 	font-style: italic;
 	font-size: 0.8em;
+}
+
+.section.experience .technologies {
+	font-weight: bold;
 }
 
 .section.experience .project-source {

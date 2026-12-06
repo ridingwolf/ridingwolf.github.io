@@ -33,68 +33,75 @@
 			"Company" : "Wit-Gele Kruis (Oost-Vlaanderen)",
 			"Period" : "December 2025 - December 2026",
 			"Function" : "Developer (full stack)",
-			"Stack" : [".Net core", ".Net framework", "C#", "Win-forms", "Blazor", "Entity framework", "Dapper", "MS SQL", "RESTful web services", "CI/CD", "DevOps", "Octopus deploy", "Azure DevOps", "scrum", "agentic AI", "Claude/Claude code"],
-			"Description headline" : "Maintaining and bridging the legacy platform with new functionality until the new platform is rolled out. Moved deployment from Octopus deploy naar Azure devOps using agentic AI.",
-			"Description" : "Responsibilities include implementation of new features, improving performance, technical analysis."
+			"Description headline" : "Maintaining and bridging the legacy platform with new functionality until the new platform is rolled out",
+			"Description" : "Responsibilities include implementation of new features, improving performance, technical analysis. Moved deployment from Octopus deploy naar Azure devOps using agentic AI.",
+			"Technologies" : [".Net core", ".Net framework", "C#", "Win-forms", "Blazor", "Entity framework", "Dapper", "Stored procedures", "MS SQL", "Octopus deploy", "Azure DevOps"],
+			"Methodologies" : ["RESTful web services", "CI/CD", "devops", "agentic AI", "scrum"]
 		},
 		{
 			"Company" : "Sirus | Synersec",
 			"Period" : "May 2023 - March 2025",
 			"Function" : "Developer (full stack)",
-			"Stack" : [".Net core", "C#", "Typescript", "Angular", "Nhibernate", "Dapper", "MS SQL", "RESTful web services", "CI/CD", "DevOps", "Octopus deploy", "Azure DevOps", "scrum", "kanban", "TDD", "Coaching"],
 			"Description headline" : "Expanding the web platform for managing sectorial premiums & pensions for the food industry.",
-			"Description" : "Responsibilities included implementation of new features, improving performance, mentoring less experienced team members, validating and aligning business requests with the infrastructure."
+			"Description" : "Responsibilities included implementation of new features, improving performance, mentoring less experienced team members, validating and aligning business requests with the infrastructure.",
+			"Technologies" : [".Net core", "C#", "Typescript", "Angular", "Nhibernate", "Dapper", "MS SQL", "Octopus deploy", "Azure DevOps"],
+			"Methodologies" : ["RESTful web services", "CI/CD", "devops", "scrum", "kanban", "coaching"]
 		},
 		{
 			"Company" : "Sirus | Constructiv",
 			"Period" : "March 2022 - April 2023",
 			"Function" : "Technical lead/Architect",
-			"Stack" : [".Net core", "C#", "Angular", "Entity framework", "NServiceBus", "MS SQL", "RESTful web services", "CI/CD", "DevOps", "Azure DevOps", "scrum", "TDD", "Coaching"],
 			"Description headline" : "Digitalizing the catalog & management systems for employee trainings in the construction sector.",
-			"Description" : "Building a web platform that is accessible for registered companies, with backend integration for managing the content and integrating with existing applications. Responsibilities included supporting the team with technical and design decisions, mentoring less experienced team members, and contributing to the implementation of new features."
+			"Description" : "Building a web platform that is accessible for registered companies, with backend integration for managing the content and integrating with existing applications. Responsibilities included supporting the team with technical and design decisions, mentoring less experienced team members, and contributing to the implementation of new features.",
+			"Technologies" : [".Net core", "C#", "Typescript", "Angular", "Entity framework", "NServiceBus", "MS SQL", "Azure DevOps"],
+			"Methodologies" : ["RESTful web services", "CI/CD", "devops", "scrum", "coaching"]
 		},
 		{
 			"Company" : "Officient",
 			"Period" : "May 2021 - February 2022",
 			"Function" : "Tester/Coach",
-			"Stack" : ["Coaching"],
-			"Description" : "Guarding the quality of the developed HR software, while helping the team streamline the processes to make delivering this quality maintainable."
+			"Description" : "Guarding the quality of the developed HR software, while helping the team streamline the processes to make delivering this quality maintainable.",
+			"Methodologies" : ["coaching"]
 		},
 		{
 			"Company" : "Informatie Vlaanderen",
 			"Period" : "March 2018 - March 2021",
 			"Function" : "Developer",
-			"Stack" : [".Net core", "C#", "F#", "Vue.js", "Entity framework", "AWS", "MS SQL", "Docker", "Event sourcing", "RESTful web services", "CI/CD", "DevOps", "Github actions", "scrum", "TDD"],
 			"Description" : "Moving the 'building & address registry' from a single database with many services directly accessing the database, to a maintainable distributed event-sourced system with managed APIs",
-			"Project source" : "https://github.com/search?q=topic%3Abase-registries&type=repositories"
+			"Project source" : "https://github.com/search?q=topic%3Abase-registries&type=repositories",
+			"Technologies" : [".Net core", "C#", "F#", "Vue.js", "Entity framework", "SQL Stream Store", "MS SQL", "AWS", "Docker", "Github actions"],
+			"Methodologies" : ["event sourcing", "RESTful web services", "CI/CD", "devops", "scrum"]
 		},
 		{
 			"Company" : "Small Town Heroes",
 			"Period" : "September 2017 - March 2018",
 			"Function" : "Developer",
-			"Stack" : ["Node.js", "Javascript", "Objective-C", "Java(Android)", "React native", "Docker", "CI/CD", "DevOps"],
-			"Description" : "Building the new version of the 'Studio 100 Go' app and website"
+			"Description" : "Building the new version of the 'Studio 100 Go' app and website",
+			"Technologies" : ["Node.js", "Javascript", "Objective-C", "Java(Android)", "React native", "Docker"],
+			"Methodologies" : ["CI/CD", "devops"]
 		},
 		{
 			"Company" : "Aaltra",
 			"Period" : "November 2016 - September 2017",
 			"Function" : "Developer (full stack)",
-			"Stack" : [".Net framework", "C#", "Javascript", "Swift", "html", "Dapper", "MS SQL", "RESTful web services", "less", "grunt", "TDD"],
-			"Description" : "Creating a configuration tooling for Daikin heat-pump systems"
+			"Description" : "Creating a configuration tooling for Daikin heat-pump systems",
+			"Technologies" : [".Net framework", "C#", "Javascript", "Swift", "Dapper", "MS SQL", "less", "grunt"],
+			"Methodologies" : ["RESTful web services"]
 		},
 		{
 			"Company" : "iChoosr",
 			"Period" : "August 2011 - October 2016",
 			"Function" : "Developer (full stack)",
-			"Stack" : [".Net framework", "C#", "Javascript", "Node.js", "NVelocity", "Spark view engine", "Nhibernate", "MySql", "Maria DB", "Castle Monorail(MVC)", "Castle Windsor(DI)", "Rake", "sass", "RESTful web services", "CI/CD", "TeamCity", "scrum", "TDD"],
-			"Description" : "Maintaining and expanding the Groupbuying platform with direct feedback from the business"
+			"Description" : "Maintaining and expanding the Groupbuying platform with direct feedback from the business",
+			"Technologies" : [".Net framework", "Node.js", "C#", "Javascript", "NVelocity", "Spark view engine", "Castle Monorail(MVC)", "Castle Windsor(DI)", "Nhibernate", "MySql", "Maria DB", "sass", "Rake", "TeamCity"],
+			"Methodologies" : ["RESTful web services", "CI/CD", "scrum", "coaching"]
 		},
 		{
 			"Company" : "MMPCS",
 			"Period" : "January 2010 - July 2011",
 			"Function" : "Junior Developer",
-			"Stack" : [".Net framework", "VB.Net", "C#", "WPF", "Win-forms","POS for .Net", "MS SQL"],
-			"Description" : "Backoffice & POS systems for B-segment retail"
+			"Description" : "Backoffice & POS systems for B-segment retail",
+			"Technologies" : [".Net framework", "VB.Net", "C#", "WPF", "Win-forms", "POS for .Net", "ADO .Net", "Stored procedures", "MS SQL"]
 		},
 		{
 			"Company" : "Ketten Wulf, Dep. Dyna Chains",
@@ -109,13 +116,12 @@
 		{ "Language" : "English" , "Level" : "very good"},
 		{ "Language" : "French" , "Level" : "rusty"}
 	],
-	"Skills / Buzz words" : [
-		".Net framework", ".Net core", "VB.Net", "C#", "F#", "Javascript", "Typescript", "Objective-C", "Java(Android)", "Swift", "Node.js", "Rake", "html", "css", "Scratch",
-		"Win-forms", "WPF","NVelocity", "Spark view engine", "React native", "React", "Vue.js", "Angular", "Blazor",
-		"Redux", "SQL Stream Store", "NServiceBus", "Nhibernate", "Entity framework", "Dapper", "sass", "less", "grunt", "Castle Monorail(MVC)", "Castle Windsor(DI)", "POS for .Net",
-		"Linux", "Windows", "Mac OSX", "Android", "MySql", "Maria DB", "MS SQL", "Docker", "Fishshell", "AWS", 
-		"DevOps", "CI/CD", "TeamCity", "Github actions", "Azure DevOps", "Octopus deploy",  
-		"Git", "TDD", "Software craft-journeyman", "agile", "scrum", "kanban", "SOLID", "RESTful web services", "Domain Driven Design", "Hexagonal architecture", "Event sourcing", "Coaching"
+	"General Skills and technologies" : [
+		"HTML", "CSS", "Scratch", "React", "Redux", "Git",
+		"Windows", "Linux", "Mac OSX", "Android", "iOS",
+		"Bash", "Fishshell", "PowerShell", "Claude/Claude Code",
+		"Jira", "AgileZen", "Confluence", "Notion", "Miro", "Enterprise Architect", 
+		"software craft", "agile workflows", "TDD", "BDD", "SOLID", "Domain Driven Design", "Hexagonal architecture", "Event Storming"
 	],
 	"Communities and events" : {
 		"Participated" : [
