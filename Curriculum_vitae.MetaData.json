@@ -3,6 +3,10 @@
 	"skillMatrix" : {
 		"sectionName" : "Skill matrix",
 		"skillGroups" : ["Technologies", "Methodologies"],
+		"duration" : {
+			"roundToYearsAboveNumberOfMonths" : 18,
+			"maximumRelevantNumberOfYears" : 10
+		},
 		"durationCorrectionsInMonths" : {
 			"agentic AI" : -11,
 			"Vue.js" : -25,

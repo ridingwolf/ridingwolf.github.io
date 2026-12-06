@@ -1,11 +1,16 @@
-import { formatSectionHeader } from './formatters.js'
+import { formatSectionHeader, formatData } from './formatters.js'
 import { createHtmlTag, createDiv, createElements } from './htmlRendering.js'
 import { renderCameraIcon } from './svgAssets.js';
 import { getSkillMatrixSectionName } from './skillMatrix.js';
 
-// anything over 1y 6m is shown in full years, rounded up
-function formatDuration(months){
-    if(months > 18)
+// the settings come from skillMatrix.duration in the meta data:
+// - a duration above maximumRelevantNumberOfYears is shown as that number of years with a plus
+// - a duration above roundToYearsAboveNumberOfMonths is shown in full years, rounded up
+function formatSkillDuration(months, { roundToYearsAboveNumberOfMonths, maximumRelevantNumberOfYears } = {}){
+    if(months > maximumRelevantNumberOfYears * 12)
+        return `${maximumRelevantNumberOfYears}y+`;
+
+    if(months > roundToYearsAboveNumberOfMonths)
         return `${Math.ceil(months / 12)}y`;
 
     const years = Math.floor(months / 12);
@@ -17,7 +22,8 @@ function formatDuration(months){
     ].join(' ').trim();
 }
 
-function formatSkillMatrix(matrix){
+function formatSkillMatrix(matrix, metaData){
+    const durationSettings = ((metaData || {}).skillMatrix || {}).duration || {};
     const longest = Math.max(1, ...Object.values(matrix).flat().map(({ months }) => months));
 
     return createElements(matrix, group => createDiv(
@@ -29,7 +35,7 @@ function formatSkillMatrix(matrix){
                     'span',
                     createHtmlTag('span', '', { style: `width: ${Math.round(months / longest * 100)}%` }),
                     { class: 'bar' }) +
-                createHtmlTag('span', formatDuration(months), { class: 'duration' }),
+                createHtmlTag('span', formatSkillDuration(months, durationSettings), { class: 'duration' }),
                 { class: 'matrix-row' }
             )),
             { class: 'matrix-rows' }
@@ -68,7 +74,9 @@ function findFormatter(sectionName, formatterName, metaData) {
 function getCustomFormattersForSection(sectionName, metaData) {
     return ['formatHeader', 'formatContent'].reduce((customFormatters, formatterName) => {
         const formatter = findFormatter(sectionName, formatterName, metaData);
-        return formatter ? { ...customFormatters, [formatterName]: formatter } : customFormatters;
+        return formatter
+            ? { ...customFormatters, [formatterName]: (...args) => formatter(...args, metaData) }
+            : customFormatters;
     }, {});
 }
 
