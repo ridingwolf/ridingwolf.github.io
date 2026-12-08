@@ -1,4 +1,4 @@
-# Live resumé
+# Living resumé
 ## Non-technical
 
 A more user friendly version can be found at [https://cv.wolfcraft.io/](https://cv.wolfcraft.io/)
@@ -11,7 +11,7 @@ A more user friendly version can be found at [https://cv.wolfcraft.io/](https://
 
 ## Description
 
-The project contains _data_ and _representation logic_ to create a live resumé.  
+The project contains _data_ and _representation logic_ to create a living resumé.  
 The core is the [curriculum-vitae](./Curriculum_vitae.json) data file, which can be easily updated.  
 A non-technical representation of this data is published via github-pages transforming the json data to html with some javascript.
 
