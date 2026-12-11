@@ -25,3 +25,22 @@ svg.icon.printer {
 	top: 4% !important;
 	right: 3% !important;
 }
+
+
+/* keep a section on one page */
+.section {
+	break-inside: avoid;
+}
+
+.section h2 {
+	break-after: avoid;
+}
+
+/* the experience section is longer than a page: keep each experience together instead */
+.section.experience {
+	break-inside: auto;
+}
+
+.section.experience .complex-list > .object {
+	break-inside: avoid;
+}
