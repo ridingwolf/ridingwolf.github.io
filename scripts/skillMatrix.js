@@ -91,6 +91,10 @@ function calculateSkillMatrix(experiences = [], metaData = {}, now = new Date(),
 }
 
 // keeps the order of the sections, the matrix is placed right after the experiences it is calculated from
+function getExperienceSectionName(metaData){
+	return ((metaData || {}).experience || {}).sectionName;
+}
+
 function getGeneralSkillsSectionName(metaData){
 	return ((metaData || {}).generalSkills || {}).sectionName;
 }
@@ -106,21 +110,31 @@ function addSkillMatrix(data, metaData = {}, now = new Date()){
 
 	const generalSkillsSectionName = getGeneralSkillsSectionName(metaData);
 	const generalSkills = data[generalSkillsSectionName];
+	const experienceSectionName = getExperienceSectionName(metaData);
+	const { showAfterSection = experienceSectionName } = metaData.skillMatrix;
+	const skillMatrix = calculateSkillMatrix(data[experienceSectionName], metaData, now, generalSkills);
 
 	// the general skills are shown in the matrix, so their own section is left out
-	return Object.keys(data).reduce((result, sectionName) => {
+	const result = Object.keys(data).reduce((result, sectionName) => {
 		if(sectionName === generalSkillsSectionName)
 			return result;
 
 		result[sectionName] = data[sectionName];
-		if(sectionName === 'Experience')
-			result[skillMatrixSectionName] = calculateSkillMatrix(data[sectionName], metaData, now, generalSkills);
+		if(sectionName === showAfterSection)
+			result[skillMatrixSectionName] = skillMatrix;
 
 		return result;
 	}, {});
+
+	// an unknown section to show the matrix after, puts it at the end
+	if(!(skillMatrixSectionName in result))
+		result[skillMatrixSectionName] = skillMatrix;
+
+	return result;
 }
 
 export {
+	getExperienceSectionName,
 	getGeneralSkillsSectionName,
 	getSkillMatrixSectionName,
 	calculateSkillMatrix,
