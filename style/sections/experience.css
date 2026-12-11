@@ -15,6 +15,11 @@
 	clear: left;
 }
 
+.section.experience .company,
+.section.experience .function {
+	font-weight: bold;
+}
+
 .section.experience .function::before {
 	content: "-";
 	padding: 0 0.5em;
@@ -24,6 +29,7 @@
 	margin: 0.2em 0.4em;
 }
 
+.section.experience .skills,
 .section.experience .technologies,
 .section.experience .methodologies {
 	font-style: italic;

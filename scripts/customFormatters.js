@@ -1,7 +1,7 @@
 import { formatSectionHeader, formatData } from './formatters.js'
 import { createHtmlTag, createDiv, createElements } from './htmlRendering.js'
 import { renderCameraIcon } from './svgAssets.js';
-import { getGeneralSkillsSectionName, getSkillMatrixSectionName } from './skillMatrix.js';
+import { getExperienceSectionName, getGeneralSkillsSectionName, getSkillMatrixSectionName } from './skillMatrix.js';
 
 // the settings come from skillMatrix.duration in the meta data:
 // - a duration above maximumRelevantNumberOfYears is shown as that number of years with a plus
@@ -56,6 +56,30 @@ function formatGeneralSkills(skills){
     return formatData(Object.keys(skills || {}));
 }
 
+// experience.combinedProperties in the meta data lists the properties of an experience that are shown as one list,
+// the combined list takes the place of the first property it combines
+function combineExperienceProperties(experience, combinedProperties){
+    return Object.keys(combinedProperties).reduce((combined, combinedName) => {
+        const propertyNames = combinedProperties[combinedName] || [];
+        const values = propertyNames.flatMap(name => combined[name] || []);
+
+        return Object.keys(combined).reduce((result, name) => {
+            if(!propertyNames.includes(name))
+                result[name] = combined[name];
+            else if(!(combinedName in result) && values.length > 0)
+                result[combinedName] = values;
+
+            return result;
+        }, {});
+    }, experience);
+}
+
+function formatExperiences(experiences, metaData){
+    const { combinedProperties = {} } = (metaData || {}).experience || {};
+
+    return formatData((experiences || []).map(experience => combineExperienceProperties(experience, combinedProperties)));
+}
+
 const sectionFormatters = [
     {
         canFormat: section => (section || '').match(/photography/gi),
@@ -64,6 +88,10 @@ const sectionFormatters = [
                 'a',
                 `${renderCameraIcon()}${section} `,
                 { href : 'https://photography.wolfcraft.io', target: '_blank' }))
+    },
+    {
+        canFormat: (section, metaData) => section !== undefined && section === getExperienceSectionName(metaData),
+        formatContent: formatExperiences,
     },
     {
         canFormat: (section, metaData) => section !== undefined && section === getSkillMatrixSectionName(metaData),

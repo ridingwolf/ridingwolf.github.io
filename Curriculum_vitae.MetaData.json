@@ -1,7 +1,10 @@
 {
 	"monthNames" : ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"],
 	"experience" : {
-		"sectionName" : "Experience"
+		"sectionName" : "Experience",
+		"combinedProperties" : {
+			"Skills" : ["Technologies", "Methodologies"]
+		}
 	},
 	"generalSkills" : {
 		"sectionName" : "General skills and technologies"
