@@ -1,0 +1,100 @@
+---
+name: add-new-job-to-trello
+description: Add job vacancies as cards to the Job-search-2027 Trello board, without creating duplicates, with labels for arrangement and contract type and links to related cards. Use at the end of a find-jobs search, and whenever the user asks to add, put, save or track a job, vacancy, listing or mission on Trello or "the board", also when they only paste a listing link and say "add this one".
+---
+
+# Add new job to Trello
+
+Writes job vacancies as cards to the Trello board **Job-search-2027** (`https://trello.com/b/d5G4xJqX/job-search-2027`), using the Trello connector. The board is where the user tracks applications, so a card is the lasting record of a vacancy.
+
+The skill creates cards in the `New` list and, in one narrow case, adds a link to an existing card. It does not move, archive or delete cards, and it does not apply or contact anyone.
+
+## 1. What is needed for each vacancy
+
+A card needs these facts, taken from the listing page itself:
+
+- role title, company (and agency, when the listing comes through one), place
+- arrangement: hybrid, on-site or remote, with office days when stated
+- travel time and mode for hybrid and on-site roles
+- contract type, and salary or rate when stated
+- date posted and the listing link
+- stack, a one or two sentence role summary
+- percentage match, the profile it was scored against, and the main gap
+- an application deadline, when the listing states one
+
+**Called from `find-jobs`:** the shortlist already has all of this. Use it as it is.
+
+**Called on its own** (the user gives a link or describes a job): open the listing and read it. Then score it and estimate the travel time with the rules in `../find-jobs/SKILL.md`: the profiles in step 1, "Which jobs qualify" and "Percentage match". Those rules live there so that cards added by hand and cards from a search can be compared. When the job does not meet the qualifying rules (for example too far, or remote on payroll), add it anyway, because the user asked for it, and say in the Main gap line which rule it misses. When a fact is not in the listing, write "Not stated" instead of guessing.
+
+## 2. Find the board and read what is on it
+
+The board has these lists, which are the user's workflow: `New`, `prospecting`, `in progress`, `waiting for response`, `rejected`, `discarded by me`. New cards go into `New` only. Find the board and its lists by name at the start instead of relying on stored ids, and if the board or the `New` list is missing, say so and stop instead of creating a board or list.
+
+Read the cards on all lists of the board, archived ones included, and the board's labels, before creating anything.
+
+## 3. Never create a card for a vacancy that is already on a card
+
+One vacancy, one card: a second card splits the user's notes and status over two places. Check every vacancy against the cards that were read.
+
+A vacancy already has a card when a card description contains the same listing link, the card title has the same company and role, or the card describes the same mission through another agency. Skip those, wherever the card sits: a card in `rejected` or `discarded by me` is a decision the user already made, and creating it again in `New` would undo that.
+
+When it is unclear whether a listing is the same vacancy as an existing card (same company and place with a similar role, or a repost under a slightly different title), do not create a card; name it in the reply as a possible duplicate, with the card it resembles, so the user can decide.
+
+Do not move, rename, edit, relabel, comment on or archive existing cards; the user moves them. The one exception: when a new listing is the same mission as an existing card but through another agency, add that agency's link to the card's **Also listed through** lines (and the Freelance or Payroll label when that agency offers a contract type the card does not have yet), change nothing else on the card, and leave it in the list it is in.
+
+**Mark updates on cards the user already picked up.** When a card that gets such an update is no longer in the `New` list, the user has already read it and will not notice a silent change. So on those cards also attach the orange `Updated` label, and add a line `**Updated:** <date>: <what was added>` at the end of the description (for example `**Updated:** 20 Dec 2026: added the Satellit listing for the same mission`). Keep earlier Updated lines and add the new one below them. Cards still in `New` get the update without the label or the line, because the user has not gone through them yet. Never remove the `Updated` label; the user takes it off when they have seen the change.
+
+## 4. Create the cards
+
+One card per new vacancy, in match order (highest first; hybrid, then on-site, then remote) so the list reads top-down. Put new cards at the top of `New`, above the cards of earlier searches.
+
+- **Title:** `<match>% · <role> · <company> (<place>)`, for example `85% · Senior Full Stack Developer .NET / Angular · Scrada (Oosterzele)`. For remote roles put the arrangement instead of a place, for example `60% · Full-Stack Engineer, remote contract · Stradem`.
+- **Description:**
+
+  ```markdown
+  **Match:** <percentage> (<profile> profile)
+  **Arrangement:** <Hybrid / On-site / Remote, with office days when stated>
+  **Office:** <place, travel time and mode; "whitelisted" or "borderline" where it applies>
+  **Contract:** <payroll / freelance, salary or rate when the listing states it>
+  **Posted:** <date>
+  **Link:** <listing URL>
+  **Also listed through:** <one line per other agency: agency name, listing URL, and what differs there; leave this out when there is only one listing>
+
+  **Stack in the listing:** <technologies>
+  **Role:** <one or two sentences>
+  **Main gap:** <gap>
+
+  Found by job search of <date>. Travel time is an estimate.
+  ```
+
+  For remote roles, replace the Office line with `**Company country:** <country or "not stated">`. For a card added on its own, end with `Added on <date>.` instead of the "Found by job search" line.
+- **Related cards:** when the vacancy is linked to a card that is already on the board, add a line `**Related cards:** <card title> (<list it is in>): <Trello card URL>` under the links, one line per card, with a few words on how they are linked. Linked means: the same employer or end client with a different role, the same agency with a different role at the same client, or a possible duplicate that got a card anyway because the user asked for it. This lets the user see from a new card that they already have a history with that company, for example a card in `rejected` or `waiting for response`. Use the card URLs from the board read in step 2; do not edit the older card to point back.
+- **Due date:** only when the listing states an application deadline; set it to that date.
+- **Labels:** attach them right after creating the card, so the board can be filtered on arrangement and contract type.
+
+  | Label | Colour | Attach when |
+  |---|---|---|
+  | `Hybrid` | blue | The job is hybrid, or the listing does not say and it is not remote |
+  | `On-site` | red | The listing or the site's workplace tag says on-site |
+  | `Remote` | purple | The job is fully remote |
+  | `Freelance` | green | The listing offers a contract or freelance arrangement |
+  | `Payroll` | sky | The listing offers an employee contract |
+  | `Updated` | orange | An existing card outside the `New` list was updated (see step 3); never on a new card |
+
+  Every card gets exactly one arrangement label. For the contract type, attach both labels when the listing offers both ("payroll or freelance", "freelance possible"), and none when the listing does not state the contract type; say "Not stated" in the description instead of guessing from the kind of company. Use the board's existing labels by name. Create a label only when one of these six is missing, with the colour above, and leave the board's other labels alone.
+
+The cards hold only what the listing says plus the match and travel estimate. Do not put anything from the CV on a card other than what the Main gap line needs, because the board is visible to everyone in its Trello workspace.
+
+## 5. Report what was done
+
+End with a short Trello summary:
+
+- how many cards were created, each with a link to the card;
+- which vacancies were skipped because a card already existed, each with the list that card is in and a link to it;
+- possible duplicates that got no card, with the card they resemble;
+- links added to existing cards, and which of those cards got the `Updated` label, with their list;
+- the board link.
+
+When this follows a `find-jobs` report, also give a vacancy that has or is linked to an existing card a link to that card next to the listing link in the report tables.
+
+When the Trello connector is not available in the session, say that the cards were not written and that connecting Trello is needed; do not fall back to another tool or a file.
