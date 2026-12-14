@@ -44,7 +44,7 @@
 			"Function" : "Developer (full stack)",
 			"Description headline" : "Expanding the web platform for managing sectorial premiums & pensions for the food industry.",
 			"Description" : "Responsibilities included implementation of new features, improving performance, mentoring less experienced team members, validating and aligning business requests with the infrastructure.",
-			"Technologies" : [".NET Core", "C#", "TypeScript", "Angular", "NHibernate", "Dapper", "MS SQL", "Octopus Deploy", "Azure DevOps"],
+			"Technologies" : [".NET Core", "C#", "TypeScript", "Angular", "NHibernate", "Dapper", "MediatR", "Rebus", "MS SQL", "Octopus Deploy", "Azure DevOps"],
 			"Methodologies" : ["RESTful web services", "CI/CD", "devops", "scrum", "kanban", "coaching"]
 		},
 		{
