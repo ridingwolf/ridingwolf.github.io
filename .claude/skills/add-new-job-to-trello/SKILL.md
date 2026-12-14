@@ -7,7 +7,7 @@ description: Add job vacancies as cards to the Job-search-2027 Trello board, wit
 
 Writes job vacancies as cards to the Trello board **Job-search-2027** (`https://trello.com/b/d5G4xJqX/job-search-2027`), using the Trello connector. The board is where the user tracks applications, so a card is the lasting record of a vacancy.
 
-The skill creates cards in the `New` list and, in one narrow case, adds a link to an existing card. It does not move, archive or delete cards, and it does not apply or contact anyone.
+The skill creates cards in the `New` list and, in one narrow case, adds a link to an existing card. It keeps each list it touches in match order (step 5). It does not move cards to another list, archive or delete them, and it does not apply or contact anyone.
 
 ## 1. What is needed for each vacancy
 
@@ -31,7 +31,7 @@ A card needs these facts, taken from the listing page itself:
 
 The board has these lists, which are the user's workflow: `New`, `prospecting`, `in progress`, `waiting for response`, `rejected`, `discarded by me`. New cards go into `New` only. Find the board and its lists by name at the start instead of relying on stored ids, and if the board or the `New` list is missing, say so and stop instead of creating a board or list.
 
-Read the cards on all lists of the board, archived ones included, and the board's labels, before creating anything.
+Read the cards on all lists of the board, archived ones included, and the board's labels, before creating anything. Keep the order in which each list returns its open cards: that is the order on the board, and step 5 needs it.
 
 ## 3. Never create a card for a vacancy that is already on a card
 
@@ -41,13 +41,13 @@ A vacancy already has a card when a card description contains the same listing l
 
 When it is unclear whether a listing is the same vacancy as an existing card (same company and place with a similar role, or a repost under a slightly different title), do not create a card; name it in the reply as a possible duplicate, with the card it resembles, so the user can decide.
 
-Do not move, rename, edit, relabel, comment on or archive existing cards; the user moves them. The one exception: when a new listing is the same mission as an existing card but through another agency, add that agency's link to the card's **Also listed through** lines (and the Freelance or Payroll label when that agency offers a contract type the card does not have yet), change nothing else on the card, and leave it in the list it is in.
+Do not move existing cards to another list, and do not rename, edit, relabel, comment on or archive them; the user does that. The one exception: when a new listing is the same mission as an existing card but through another agency, add that agency's link to the card's **Also listed through** lines (and the Freelance or Payroll label when that agency offers a contract type the card does not have yet), change nothing else on the card, and leave it in the list it is in. Its place within that list follows step 5.
 
 **Mark updates on cards the user already picked up.** When a card that gets such an update is no longer in the `New` list, the user has already read it and will not notice a silent change. So on those cards also attach the orange `Updated` label, and add a line `**Updated:** <date>: <what was added>` at the end of the description (for example `**Updated:** 20 Dec 2026: added the Satellit listing for the same mission`). Keep earlier Updated lines and add the new one below them. Cards still in `New` get the update without the label or the line, because the user has not gone through them yet. Never remove the `Updated` label; the user takes it off when they have seen the change.
 
 ## 4. Create the cards
 
-One card per new vacancy, in match order (highest first; hybrid, then on-site, then remote) so the list reads top-down. Put new cards at the top of `New`, above the cards of earlier searches.
+One card per new vacancy, in the `New` list. Where each card ends up in the list is decided in step 5, so the position at creation does not matter.
 
 - **Title:** `<match>% · <role> · <company> (<place>)`, for example `85% · Senior Full Stack Developer .NET / Angular · Scrada (Oosterzele)`. For remote roles put the arrangement instead of a place, for example `60% · Full-Stack Engineer, remote contract · Stradem`.
 - **Description:**
@@ -88,7 +88,27 @@ One card per new vacancy, in match order (highest first; hybrid, then on-site, t
 
 The cards hold only what the listing says plus the match and travel estimate. Do not put anything from the CV on a card other than what the Main gap line needs, because the board is visible to everyone in its Trello workspace.
 
-## 5. Report what was done
+## 5. Put created and changed cards in order
+
+Every list on the board is kept in one order, so the user reads the best matches first: highest match percentage at the top, and within the same percentage the most recently changed card first. The percentage is the number at the start of the card title.
+
+After creating and updating cards, place every card that was created or changed in this run:
+
+- It goes at the top of the group of cards with the same match percentage in its list: directly above the first card with that percentage, or, when the list has none, directly above the first card with a lower percentage, or at the bottom when every card has a higher one.
+- Several cards of this run with the same percentage go in the order hybrid, on-site, remote.
+- Cards that were not created or changed keep their order relative to each other. Do not re-sort them: the user may have dragged a card on purpose, and Trello counts every move as a change, so its "last activity" date cannot be used to sort afterwards.
+
+A changed card is one this run edited (a description line, a label), in whichever list it sits. Only its place inside that list changes; it never moves to another list.
+
+The Trello connector does not return a card's position, so a card cannot be dropped between two others directly. Work from the order the list was read in:
+
+1. Write down the target order of the whole list: the cards as read, with this run's cards inserted by the rule above.
+2. When a card belongs at the very top or the very bottom, move it there with `pos: "top"` or `pos: "bottom"` and leave the rest alone.
+3. Otherwise set the position of every card in that list, in target order, to its index times 1024 (first card 1024, second 2048, and so on). Moving within the same list needs the list's own id as the destination. This costs one call per card, so do it once per list at the end of the run, not once per card.
+
+Say in the report which lists were re-ordered.
+
+## 6. Report what was done
 
 End with a short Trello summary:
 
