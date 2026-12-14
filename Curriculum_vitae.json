@@ -54,7 +54,7 @@
 			"Description headline" : "Digitalizing the catalog & management systems for employee trainings in the construction sector.",
 			"Description" : "Building a web platform that is accessible for registered companies, with backend integration for managing the content and integrating with existing applications. Responsibilities included supporting the team with technical and design decisions, mentoring less experienced team members, and contributing to the implementation of new features.",
 			"Technologies" : [".NET Core", "C#", "TypeScript", "Angular", "Entity Framework", "NServiceBus", "MS SQL", "Azure DevOps"],
-			"Methodologies" : ["RESTful web services", "CI/CD", "devops", "scrum", "coaching"]
+			"Methodologies" : ["RESTful web services", "CI/CD", "devops", "scrum", "coaching", "hexagonal architecture"]
 		},
 		{
 			"Company" : "Officient",
@@ -137,7 +137,6 @@
 		"TDD/BDD" : { "Type" : "Methodologies", "Periods" : ["August 2011 - present"] },
 		"SOLID" : { "Type" : "Methodologies", "Periods" : ["August 2011 - present"] },
 		"domain driven design (DDD)" : { "Type" : "Methodologies", "Periods" : ["March 2022 - present"] },
-		"hexagonal architecture" : { "Type" : "Methodologies", "Periods" : ["March 2022 - present"] },
 		"EventStorming" : { "Type" : "Methodologies", "Periods" : ["June 2026 - present"] }
 	},
 	"Photography" : ["Event/Documentary", "Business portraits", "Custom prints"],
