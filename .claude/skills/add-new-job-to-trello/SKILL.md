@@ -14,6 +14,7 @@ The skill creates cards in the `New` list and, in one narrow case, adds a link t
 A card needs these facts, taken from the listing page itself:
 
 - role title, company (and agency, when the listing comes through one), place
+- the website of the company or end client, when it is known (see "Company site" in step 4)
 - arrangement: hybrid, on-site or remote, with office days when stated
 - travel time and mode for hybrid and on-site roles
 - contract type, and salary or rate when stated
@@ -59,6 +60,7 @@ One card per new vacancy, in match order (highest first; hybrid, then on-site, t
   **Posted:** <date>
   **Link:** <listing URL>
   **Also listed through:** <one line per other agency: agency name, listing URL, and what differs there; leave this out when there is only one listing>
+  **Company site:** <company or end client name>: <URL of its own website; leave this line out when the company is not known>
 
   **Stack in the listing:** <technologies>
   **Role:** <one or two sentences>
@@ -68,6 +70,7 @@ One card per new vacancy, in match order (highest first; hybrid, then on-site, t
   ```
 
   For remote roles, replace the Office line with `**Company country:** <country or "not stated">`. For a card added on its own, end with `Added on <date>.` instead of the "Found by job search" line.
+- **Company site:** add this line whenever the company the work is for is known: the employer of a direct listing, or the end client of a mission through an agency. It lets the user look up the company from the card. Link the company's own website, not the agency's and not a job board's company page. Take the address from the listing when it gives one; otherwise look it up, and check that the site belongs to this company (same name, sector and place) before adding it. Known means the listing or email names the company, or the user has said who it is. When an agency keeps its client anonymous, leave the line out and do not guess; when the client has only been worked out from clues, write `**Probable client:**` with the reason and the link instead, so a guess never reads as a fact.
 - **Related cards:** when the vacancy is linked to a card that is already on the board, add a line `**Related cards:** <card title> (<list it is in>): <Trello card URL>` under the links, one line per card, with a few words on how they are linked. Linked means: the same employer or end client with a different role, the same agency with a different role at the same client, or a possible duplicate that got a card anyway because the user asked for it. This lets the user see from a new card that they already have a history with that company, for example a card in `rejected` or `waiting for response`. Use the card URLs from the board read in step 2; do not edit the older card to point back.
 - **Due date:** only when the listing states an application deadline; set it to that date.
 - **Labels:** attach them right after creating the card, so the board can be filtered on arrangement and contract type.
