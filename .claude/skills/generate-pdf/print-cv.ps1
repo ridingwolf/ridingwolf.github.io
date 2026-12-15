@@ -6,6 +6,7 @@ Prints the locally served resume page to an A4 PDF, using the page's own print s
 Drives a headless Edge (or Chrome) through the DevTools protocol, because the plain
 --print-to-pdf command line switch always produces US Letter pages.
 The local site must already be running (bundle exec jekyll serve --port 4000).
+Checks that the PDF has readable text and the title font (test-pdf-text.ps1) and fails when it has not.
 Prints the path of the written PDF as the last output line.
 #>
 param(
@@ -95,7 +96,6 @@ try {
 	if (-not $pdf.result.data) { throw "Printing failed: $($pdf | ConvertTo-Json -Depth 5 -Compress)" }
 
 	[IO.File]::WriteAllBytes($out, [Convert]::FromBase64String($pdf.result.data))
-	$out
 }
 finally {
 	# the started process relaunches itself, so find the browser processes by their profile folder
@@ -106,3 +106,6 @@ finally {
 	Start-Sleep -Milliseconds 1000
 	Remove-Item $profileDir -Recurse -Force -ErrorAction SilentlyContinue
 }
+
+& (Join-Path $PSScriptRoot 'test-pdf-text.ps1') -Path $out -Url $Url
+$out
