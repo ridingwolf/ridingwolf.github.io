@@ -45,7 +45,8 @@ There is no build step, no package manager and no framework. Keep it that way un
 
 | Skill | Use |
 |---|---|
-| `generate-pdf` | Print the locally served page to an A4 PDF in the Downloads folder. |
+| `generate-pdf` | Print the locally served page to an A4 PDF in the Downloads folder, and validate it. |
+| `validate-pdf` | Check the text, completeness and title font of a CV PDF that already exists. |
 | `find-jobs` | Search job sites for vacancies that match the resumé and report a shortlist. |
 | `add-new-job-to-trello` | Add vacancies as cards to the job-search Trello board, without duplicates. |
 | `add-job-from-email-to-trello` | Add a vacancy that arrived by email to that board. |

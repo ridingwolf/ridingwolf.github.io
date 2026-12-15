@@ -6,7 +6,7 @@ Prints the locally served resume page to an A4 PDF, using the page's own print s
 Drives a headless Edge (or Chrome) through the DevTools protocol, because the plain
 --print-to-pdf command line switch always produces US Letter pages.
 The local site must already be running (bundle exec jekyll serve --port 4000).
-Checks that the PDF has readable text and the title font (test-pdf-text.ps1) and fails when it has not.
+Checks that the PDF has readable text and the title font (validate-pdf skill) and fails when it has not.
 Prints the path of the written PDF as the last output line.
 #>
 param(
@@ -107,5 +107,5 @@ finally {
 	Remove-Item $profileDir -Recurse -Force -ErrorAction SilentlyContinue
 }
 
-& (Join-Path $PSScriptRoot 'test-pdf-text.ps1') -Path $out -Url $Url
+& (Join-Path $PSScriptRoot '..\validate-pdf\validate-cv-pdf.ps1') -Path $out -Url $Url
 $out

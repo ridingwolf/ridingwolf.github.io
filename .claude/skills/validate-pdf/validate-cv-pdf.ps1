@@ -8,15 +8,18 @@ Fails when a page has no text, when there are unreadable characters, or when a v
 Also fails when the title font is not embedded: it is loaded from wolfcraft.io, and when that fails the titles
 are printed in a default font without any error.
 Warns when a value is only found with its words glued together.
-The local site must be running, because the expected text is read from its JSON files.
+The resume data comes from the files in this repository, from a branch or commit (-Ref) or from a served site (-Url).
 #>
 param(
 	[Parameter(Mandatory)] [string] $Path,
-	[string] $Url = 'http://localhost:4000/',
+	[string] $Ref,
+	[string] $Url,
 	[string[]] $RequiredFonts = @('Portico-Stencil')
 )
 
 $ErrorActionPreference = 'Stop'
+if ($Ref -and $Url) { throw 'Pass -Ref or -Url, not both.' }
+$repository = Resolve-Path (Join-Path $PSScriptRoot '..\..\..')
 
 function Find-PdfToText {
 	$command = Get-Command pdftotext -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
@@ -51,6 +54,20 @@ function Test-FontEmbedded([string] $pdfSource, [string] $fontName) {
 	return @($descriptors).Count -gt 0
 }
 
+function Get-ResumeFile([string] $name) {
+	if ($Url) { return Invoke-RestMethod "$($Url.TrimEnd('/'))/$name" }
+	if (-not $Ref) { return Get-Content (Join-Path $repository $name) -Raw -Encoding utf8 | ConvertFrom-Json }
+
+	$consoleEncoding = [Console]::OutputEncoding
+	try {
+		[Console]::OutputEncoding = [Text.Encoding]::UTF8
+		$json = git -C $repository show "${Ref}:$name"
+		if ($LASTEXITCODE -ne 0) { throw "Could not read $name from '$Ref'." }
+		return $json -join "`n" | ConvertFrom-Json
+	}
+	finally { [Console]::OutputEncoding = $consoleEncoding }
+}
+
 # all the values in the data, without the property names
 function Get-Values($data) {
 	if ($null -eq $data) { return }
@@ -80,11 +97,13 @@ function Get-ExpectedTexts($data, $metaData) {
 $pdf = (Resolve-Path -LiteralPath $Path).ProviderPath
 $pdfToText = Find-PdfToText
 
-$baseUrl = $Url.TrimEnd('/')
-$data = Invoke-RestMethod "$baseUrl/Curriculum_vitae.json"
-$metaData = Invoke-RestMethod "$baseUrl/Curriculum_vitae.MetaData.json"
+$source = if ($Url) { $Url } elseif ($Ref) { $Ref } else { 'the checked-out files' }
+$data = Get-ResumeFile 'Curriculum_vitae.json'
+# versions from before December 2026 have no metadata file
+$hasMetaData = -not $Ref -or (git -C $repository ls-tree --name-only $Ref -- 'Curriculum_vitae.MetaData.json')
+$metaData = if ($hasMetaData) { Get-ResumeFile 'Curriculum_vitae.MetaData.json' }
 $expected = Get-ExpectedTexts $data $metaData | Where-Object { $_ } | Select-Object -Unique
-if (-not $expected) { throw "No resume data found at $baseUrl to compare the PDF with." }
+if (-not $expected) { throw "No resume data found in $source to compare the PDF with." }
 
 # in the order of the file and in the order of the layout: a value that wraps can be broken up in one of them
 $texts = @((Get-PdfText $pdfToText $pdf @('-raw')), (Get-PdfText $pdfToText $pdf @()))
@@ -98,7 +117,7 @@ for ($index = 0; $index -lt $pages.Count; $index++) {
 }
 
 # replacement characters, private use characters and control characters mean that a font has no usable character mapping
-$unreadable = [regex]::Matches($texts[0], '[�\p{Co}\p{Cn}]|[\p{Cc}-[\r\n\t\f]]').Count
+$unreadable = [regex]::Matches($texts[0], '[\uFFFD\p{Co}\p{Cn}]|[\p{Cc}-[\r\n\t\f]]').Count
 if ($unreadable -gt 0) { $problems.Add("$unreadable unreadable characters") }
 
 $pdfSource = [Text.Encoding]::Latin1.GetString([IO.File]::ReadAllBytes($pdf))
@@ -123,6 +142,6 @@ foreach ($value in $glued) { "WARNING: words are glued together in the text of t
 if ($problems.Count -gt 0) {
 	# one line each, the error message itself is wrapped
 	foreach ($problem in $problems) { "PROBLEM: $problem" }
-	throw "$pdf did not pass the check: $($problems.Count) problems."
+	throw "$pdf did not pass the check against $($source): $($problems.Count) problem(s)."
 }
-"Readable text: $($pages.Count) pages, all $(@($expected).Count) values from the resume data found, embedded font: $($RequiredFonts -join ', ')."
+"Readable text: $($pages.Count) pages, all $(@($expected).Count) values from the resume data ($source) found, embedded font: $($RequiredFonts -join ', ')."
