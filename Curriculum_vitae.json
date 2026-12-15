@@ -34,27 +34,27 @@
 			"Period" : "December 2025 - December 2026",
 			"Function" : "Developer (full stack)",
 			"Description headline" : "Maintaining and bridging the legacy platform with new functionality until the new platform is rolled out.",
-			"Description" : "Responsibilities include implementation of new features, improving performance, technical analysis. Moved deployment from Octopus Deploy to Azure DevOps using agentic AI.",
+			"Description" : "Responsibilities include implementation of new features, improving performance, automated testing, code reviews, technical analysis. Moved deployment from Octopus Deploy to Azure DevOps using agentic AI.",
 			"Technologies" : [".NET Core", ".NET Framework", "C#", "WinForms", "Blazor", "Entity Framework", "Dapper", "Stored procedures", "MS SQL", "Octopus Deploy", "Azure DevOps"],
-			"Methodologies" : ["RESTful web services", "CI/CD", "devops", "agentic AI", "scrum"]
+			"Methodologies" : ["REST API", "CI/CD", "devops", "agentic AI", "scrum"]
 		},
 		{
 			"Company" : "Sirus | Synersec",
 			"Period" : "May 2023 - March 2025",
 			"Function" : "Developer (full stack)",
 			"Description headline" : "Expanding the web platform for managing sectorial premiums & pensions for the food industry.",
-			"Description" : "Responsibilities included implementation of new features, improving performance, mentoring less experienced team members, validating and aligning business requests with the infrastructure.",
+			"Description" : "Responsibilities included implementation of new features, improving performance, automated testing, code reviews, mentoring less experienced team members, validating and aligning business requests with the infrastructure.",
 			"Technologies" : [".NET Core", "C#", "TypeScript", "Angular", "NHibernate", "Dapper", "MediatR", "Rebus", "MS SQL", "Octopus Deploy", "Azure DevOps"],
-			"Methodologies" : ["RESTful web services", "CI/CD", "devops", "scrum", "kanban", "coaching"]
+			"Methodologies" : ["REST API", "CI/CD", "devops", "scrum", "kanban", "coaching", "message-driven architecture"]
 		},
 		{
 			"Company" : "Sirus | Constructiv",
 			"Period" : "March 2022 - April 2023",
 			"Function" : "Technical lead/Architect",
 			"Description headline" : "Digitalizing the catalog & management systems for employee trainings in the construction sector.",
-			"Description" : "Building a web platform that is accessible for registered companies, with backend integration for managing the content and integrating with existing applications. Responsibilities included supporting the team with technical and design decisions, mentoring less experienced team members, and contributing to the implementation of new features.",
+			"Description" : "Building a web platform that is accessible for registered companies, with backend integration for managing the content and integrating with existing applications. Responsibilities included supporting the team with technical and design decisions, code reviews, automated testing, mentoring less experienced team members, and contributing to the implementation of new features.",
 			"Technologies" : [".NET Core", "C#", "TypeScript", "Angular", "Entity Framework", "NServiceBus", "MS SQL", "Azure DevOps"],
-			"Methodologies" : ["RESTful web services", "CI/CD", "devops", "scrum", "coaching", "hexagonal architecture"]
+			"Methodologies" : ["REST API", "CI/CD", "devops", "scrum", "coaching", "hexagonal architecture", "domain driven design (DDD)", "message-driven architecture"]
 		},
 		{
 			"Company" : "Officient",
@@ -67,10 +67,10 @@
 			"Company" : "Informatie Vlaanderen",
 			"Period" : "March 2018 - March 2021",
 			"Function" : "Developer",
-			"Description" : "Moving the 'building & address registry' from a single database with many services directly accessing the database, to a maintainable distributed event-sourced system with managed APIs.",
+			"Description" : "Moving the 'building & address registry' from a single database with many services directly accessing the database, to a maintainable distributed event-sourced system with managed APIs. Responsibilities included automated testing and code reviews.",
 			"Project source" : "https://github.com/search?q=topic%3Abase-registries&type=repositories",
 			"Technologies" : [".NET Core", "C#", "F#", "Vue.js", "Entity Framework", "SQL Stream Store", "MS SQL", "AWS", "Docker", "GitHub Actions", "data streaming"],
-			"Methodologies" : ["event sourcing", "RESTful web services", "CI/CD", "devops", "scrum"]
+			"Methodologies" : ["event sourcing", "event-driven architecture", "domain driven design (DDD)", "REST API", "CI/CD", "devops", "scrum"]
 		},
 		{
 			"Company" : "Small Town Heroes",
@@ -84,17 +84,17 @@
 			"Company" : "Aaltra",
 			"Period" : "November 2016 - September 2017",
 			"Function" : "Developer (full stack)",
-			"Description" : "Creating a configuration tooling for Daikin heat-pump systems.",
+			"Description" : "Creating a configuration tooling for Daikin heat-pump systems. Responsibilities included code reviews.",
 			"Technologies" : [".NET Framework", "C#", "JavaScript", "Swift", "Dapper", "MS SQL", "Less", "Grunt"],
-			"Methodologies" : ["RESTful web services"]
+			"Methodologies" : ["REST API"]
 		},
 		{
 			"Company" : "iChoosr",
 			"Period" : "August 2011 - October 2016",
 			"Function" : "Developer (full stack)",
-			"Description" : "Maintaining and expanding the Groupbuying platform with direct feedback from the business.",
+			"Description" : "Maintaining and expanding the Groupbuying platform with direct feedback from the business. Responsibilities included automated testing and code reviews.",
 			"Technologies" : [".NET Framework", "Node.js", "C#", "JavaScript", "NVelocity", "Spark View Engine", "Castle MonoRail (MVC)", "Castle Windsor (DI)", "NHibernate", "MySQL", "MariaDB", "Sass", "Rake", "TeamCity"],
-			"Methodologies" : ["RESTful web services", "CI/CD", "scrum", "coaching"]
+			"Methodologies" : ["REST API", "CI/CD", "scrum", "coaching"]
 		},
 		{
 			"Company" : "MMPCS",
@@ -136,13 +136,13 @@
 		"agile workflows" : { "Type" : "Methodologies", "Periods" : ["August 2011 - present"] },
 		"TDD/BDD" : { "Type" : "Methodologies", "Periods" : ["August 2011 - present"] },
 		"SOLID" : { "Type" : "Methodologies", "Periods" : ["August 2011 - present"] },
-		"domain driven design (DDD)" : { "Type" : "Methodologies", "Periods" : ["March 2022 - present"] },
+		"domain driven design (DDD)" : { "Type" : "Methodologies", "Periods" : ["May 2023 - present"] },
 		"EventStorming" : { "Type" : "Methodologies", "Periods" : ["June 2026 - present"] }
 	},
 	"Photography" : ["Event/Documentary", "Business portraits", "Custom prints"],
 	"Languages" : [
 		{ "Language" : "Dutch" , "Level" : "native"},
-		{ "Language" : "English" , "Level" : "very good"},
+		{ "Language" : "English" , "Level" : "fluent"},
 		{ "Language" : "French" , "Level" : "rusty"}
 	],
 
