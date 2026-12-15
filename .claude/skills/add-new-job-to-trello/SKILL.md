@@ -90,12 +90,14 @@ The cards hold only what the listing says plus the match and travel estimate. Do
 
 ## 5. Put created and changed cards in order
 
-Every list on the board is kept in one order, so the user reads the best matches first: highest match percentage at the top, and within the same percentage the most recently changed card first. The percentage is the number at the start of the card title.
+Every list on the board is kept in one order, so the user reads the best matches first, with extra weight for freelance work. The order is decided by a **sort score**: the match percentage at the start of the card title, plus 5 points when the card has the `Freelance` label (also when it has `Payroll` as well). Highest sort score at the top; with the same sort score, cards with the `Freelance` label come first, and after that the most recently changed card. So an 85% freelance card (sort score 90) stands above a 90% card without the label, and below a 90% freelance card.
+
+The sort score is only used for the order. Never write it on the card: the title and the Match line keep the real match percentage.
 
 After creating and updating cards, place every card that was created or changed in this run:
 
-- It goes at the top of the group of cards with the same match percentage in its list: directly above the first card with that percentage, or, when the list has none, directly above the first card with a lower percentage, or at the bottom when every card has a higher one.
-- Several cards of this run with the same percentage go in the order hybrid, on-site, remote.
+- It goes at the top of its group in its list: the cards with the same sort score that also have, or also lack, the `Freelance` label. When the list has no such card, it goes directly above the first card that comes later in the order, or at the bottom when there is none.
+- Several cards of this run in the same group go in the order hybrid, on-site, remote.
 - Cards that were not created or changed keep their order relative to each other. Do not re-sort them: the user may have dragged a card on purpose, and Trello counts every move as a change, so its "last activity" date cannot be used to sort afterwards.
 
 A changed card is one this run edited (a description line, a label), in whichever list it sits. Only its place inside that list changes; it never moves to another list.
