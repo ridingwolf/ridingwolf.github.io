@@ -142,7 +142,7 @@
 	"Photography" : ["Event/Documentary", "Business portraits", "Custom prints"],
 	"Languages" : [
 		{ "Language" : "Dutch" , "Level" : "native"},
-		{ "Language" : "English" , "Level" : "very good"},
+		{ "Language" : "English" , "Level" : "fluent"},
 		{ "Language" : "French" , "Level" : "rusty"}
 	],
 
