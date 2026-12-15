@@ -8,6 +8,10 @@
 		},
 		"Email" : "json-resume@wolfcraft.io"
 	},
+	"Profile" : [
+		"A hands-on software crafter with over 15 years of experience, combining software design, technical analysis and writing code with enabling others to build maintainable, quality software. Always with a pragmatic angle: business value over technical excellence, balancing short-term gains and long-term stability. That often means evolving an existing system, which is usually cheaper and less risky than rebuilding it from scratch.",
+		"Most of my experience is in .NET, but it's only a tool: I'd rather pick the right one for the job than limit myself to what's comfortable. I keep refining my own skills and enjoy helping other people do the same, preferably by working through a problem together rather than from a manager's chair. I also like to improve how a team collaborates and delivers."
+	],
 	"Education" : [	
 		{
 			"Content" : "Photography",
