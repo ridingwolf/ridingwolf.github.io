@@ -12,7 +12,7 @@
 	"skillMatrix" : {
 		"sectionName" : "Skill matrix",
 		"showAfterSection" : "Hobbies",
-		"skillGroups" : ["Technologies", "Methodologies"],
+		"skillGroups" : ["Technologies", "Methodologies", "Applications"],
 		"duration" : {
 			"roundToYearsAboveNumberOfMonths" : 18,
 			"maximumRelevantNumberOfYears" : 10
@@ -37,6 +37,6 @@
 				"Operating systems" : ["Windows", "macOS", "Linux", "iOS", "Android"]
 			}
 		},
-		"hiddenSkills": ["Castle Windsor (DI)", "Scratch", "MariaDB", "AgileZen"]
+		"hiddenSkills": ["Castle Windsor (DI)"]
 	}
 }
