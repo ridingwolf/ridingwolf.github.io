@@ -45,11 +45,7 @@ svg.icon.printer {
 	break-inside: avoid;
 }
 
-/* in print the skill matrix shows dots between a skill and its duration instead of the bars */
-.section.skill-matrix .matrix-row .bar {
-	display: none;
-}
-
+/* in print the skill matrix shows dots between a skill and its duration */
 .section.skill-matrix .matrix-row .leader {
 	visibility: visible;
 }

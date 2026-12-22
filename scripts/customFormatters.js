@@ -24,11 +24,6 @@ function formatSkillDuration(months, { roundToYearsAboveNumberOfMonths, maximumR
 
 function formatSkillMatrix(matrix, metaData){
     const durationSettings = ((metaData || {}).skillMatrix || {}).duration || {};
-    // the bars stop at maximumRelevantNumberOfYears, everything above it gets a full bar
-    const maximumMonths = durationSettings.maximumRelevantNumberOfYears > 0 ? durationSettings.maximumRelevantNumberOfYears * 12 : Infinity;
-    const barMonths = months => Math.min(months, maximumMonths);
-    const longest = Math.max(1, ...Object.values(matrix).flat().flatMap(({ months, skills = [] }) => [months, ...skills.map(skill => skill.months)]).map(barMonths));
-
     // the skills in skillMatrix.hiddenSkills stay in the page, but are not shown on screen or in print
     const hiddenSkills = (((metaData || {}).skillMatrix || {}).hiddenSkills || []).map(name => name.toLowerCase());
     const isHidden = name => hiddenSkills.includes(name.toLowerCase());
@@ -51,10 +46,6 @@ function formatSkillMatrix(matrix, metaData){
         (skillGroup ? groupMarker : '') +
         createHtmlTag('span', name, { class: 'skill' }) +
         leader +
-        createHtmlTag(
-            'span',
-            createHtmlTag('span', '', { style: `width: ${Math.round(barMonths(months) / longest * 100)}%` }),
-            { class: 'bar' }) +
         createHtmlTag('span', formatSkillDuration(months, durationSettings), {
             class: 'duration',
             'data-duration-for-skill': toAttributeValue(name),

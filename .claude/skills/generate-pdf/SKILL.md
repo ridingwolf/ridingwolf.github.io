@@ -19,7 +19,7 @@ Prints the locally served page to an A4 PDF with the page's own print styling (`
 
    The script also checks that the PDF has readable text and the title font, with the `validate-pdf` skill. The last output line is the path of the PDF.
 4. When the check fails, the PDF is written but not usable: report what is missing or unreadable and do not present the PDF as finished. Pass on warnings too. When only the title font is missing, check the connection to `wolfcraft.io` and print again.
-5. Read the PDF and check every page before reporting: A4 pages, the stamp, all sections present, the skill matrix in columns with coloured underlines. Mention entries or matrix groups that are split across a page break; do not change the print styling unless asked.
+5. Read the PDF and check every page before reporting: A4 pages, the stamp, all sections present, the skill matrix in columns with dots between each skill and its duration. Mention entries or matrix groups that are split across a page break; do not change the print styling unless asked.
 
 ## Script options
 
