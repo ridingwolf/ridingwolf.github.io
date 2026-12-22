@@ -10,17 +10,21 @@ function parseMonth(text, monthNames){
 	return monthIndex < 0 ? undefined : Number(year) * 12 + monthIndex;
 }
 
-// months that are still in the future are not counted as experience
-function parsePeriod(period, currentMonth, monthNames){
+// the months of a period, months that are still in the future are not counted as experience
+function parsePeriodMonths(period, currentMonth, monthNames){
 	const [start, end] = (period || '').split(/\s+-\s+/).map(month => parseMonth(month, monthNames));
 	if(start === undefined || start > currentMonth)
-		return undefined;
+		return [];
 
 	const lastMonth = Math.min(end === undefined ? currentMonth : end, currentMonth);
 	if(lastMonth < start)
-		return undefined;
+		return [];
 
-	return lastMonth - start + 1;
+	return Array.from({ length: lastMonth - start + 1 }, (_, index) => start + index);
+}
+
+function parsePeriod(period, currentMonth, monthNames){
+	return parsePeriodMonths(period, currentMonth, monthNames).length || undefined;
 }
 
 // a general skill has its own periods, they are added together
@@ -39,30 +43,37 @@ function lowerCaseKeys(object = {}){
 // - skillMatrix.sectionName: the title of the section that shows the matrix, without it no matrix is added
 // - skillMatrix.skillGroups: the properties of an experience that hold the skills, each one becomes a group in the matrix
 // - skillMatrix.durationCorrectionsInMonths: months that are added to the calculated duration (negative to subtract), for skills that were not used during the whole period
-// - skillMatrix.combinedSkills: extra items per group that count every experience using at least one of the listed skills, each experience is only counted once
+// - skillMatrix.groupedSkills: extra items per group that count every month in which at least one of the listed skills was used,
+//   in an experience or as a general skill, each month is only counted once,
+//   the listed skills are not shown on their own but listed under that item, as its 'skills'.
+//   above skillMatrix.duration.maximumRelevantNumberOfYears every duration is shown the same, there the items are shown in the order they have in the meta data
 // - generalSkills.sectionName: the section with the skills that are not linked to an experience, their 'Type' is the group they are added to
 function calculateSkillGroup(experiences, generalSkills, group, currentMonth, metaData){
 	const { monthNames = [], skillMatrix = {} } = metaData;
 	const durationCorrectionsInMonths = lowerCaseKeys(skillMatrix.durationCorrectionsInMonths);
-	const combinedSkills = (skillMatrix.combinedSkills || {})[group] || {};
+	const groupedSkills = (skillMatrix.groupedSkills || {})[group] || {};
 	const skills = {};
 	const addMonths = (name, months) => {
 		const key = name.toLowerCase();
 		const skill = skills[key] || (skills[key] = { name, months: 0 });
 		skill.months += months;
 	};
+	const skillGroupMonths = {};
+	const addSkillGroupMonths = (skillNames, months) => {
+		const usedSkills = skillNames.map(name => name.toLowerCase());
+		Object
+			.keys(groupedSkills)
+			.filter(name => groupedSkills[name].some(skill => usedSkills.includes(skill.toLowerCase())))
+			.forEach(name => months.forEach(month => (skillGroupMonths[name] || (skillGroupMonths[name] = new Set())).add(month)));
+	};
 
 	experiences.forEach(experience => {
-		const months = parsePeriod(experience['Period'], currentMonth, monthNames);
-		if(!months)
+		const months = parsePeriodMonths(experience['Period'], currentMonth, monthNames);
+		if(months.length === 0)
 			return;
 
-		const usedSkills = (experience[group] || []).map(name => name.toLowerCase());
-		const usedCombinedSkills = Object
-			.keys(combinedSkills)
-			.filter(name => combinedSkills[name].some(skill => usedSkills.includes(skill.toLowerCase())));
-
-		[...(experience[group] || []), ...usedCombinedSkills].forEach(name => addMonths(name, months));
+		(experience[group] || []).forEach(name => addMonths(name, months.length));
+		addSkillGroupMonths(experience[group] || [], months);
 	});
 
 	Object
@@ -72,12 +83,40 @@ function calculateSkillGroup(experiences, generalSkills, group, currentMonth, me
 			const months = calculateGeneralSkillMonths(generalSkills[name], currentMonth, monthNames);
 			if(months)
 				addMonths(name, months);
+
+			((generalSkills[name] || {})['Periods'] || [])
+				.forEach(period => addSkillGroupMonths([name], parsePeriodMonths(period, currentMonth, monthNames)));
 		});
 
-	return Object
+	Object
+		.keys(skillGroupMonths)
+		.forEach(name => addMonths(name, skillGroupMonths[name].size));
+
+	const calculatedSkills = Object
 		.values(skills)
 		.map(({ name, months }) => ({ name, months: Math.max(0, months + (durationCorrectionsInMonths[name.toLowerCase()] || 0)) }))
 		.sort((a, b) => b.months - a.months || a.name.localeCompare(b.name));
+
+	const skillsByGroupKey = lowerCaseKeys(groupedSkills);
+	const groupedSkillNames = Object.values(skillsByGroupKey).flat().map(name => name.toLowerCase());
+	const isListedIn = (groupName, name) => (skillsByGroupKey[groupName.toLowerCase()] || [])
+		.some(skill => skill.toLowerCase() === name.toLowerCase());
+
+	// above the maximum the durations no longer differ on the page, so there the order of the meta data is used:
+	// the grouped skills in the order they are listed, followed by the other skills
+	const { maximumRelevantNumberOfYears } = skillMatrix.duration || {};
+	const maximumMonths = maximumRelevantNumberOfYears > 0 ? maximumRelevantNumberOfYears * 12 : Infinity;
+	const relevantMonths = ({ months }) => Math.min(months, maximumMonths + 1);
+	const groupNames = Object.keys(skillsByGroupKey);
+	const groupOrder = ({ name }) => groupNames.includes(name.toLowerCase()) ? groupNames.indexOf(name.toLowerCase()) : groupNames.length;
+
+	return calculatedSkills
+		.filter(({ name }) => !groupedSkillNames.includes(name.toLowerCase()))
+		.map(skill => skill.name.toLowerCase() in skillsByGroupKey
+			? { ...skill, skills: calculatedSkills.filter(({ name }) => isListedIn(skill.name, name)) }
+			: skill)
+		.sort((a, b) => relevantMonths(b) - relevantMonths(a)
+			|| (relevantMonths(a) > maximumMonths ? groupOrder(a) - groupOrder(b) : 0));
 }
 
 function calculateSkillMatrix(experiences = [], metaData = {}, now = new Date(), generalSkills = {}){

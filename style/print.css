@@ -44,3 +44,22 @@ svg.icon.printer {
 .section.experience .complex-list > .object {
 	break-inside: avoid;
 }
+
+/* in print the skill matrix shows dots between a skill and its duration instead of the bars */
+.section.skill-matrix .matrix-row .bar {
+	display: none;
+}
+
+.section.skill-matrix .matrix-row .leader {
+	visibility: visible;
+}
+
+/* the indent is not part of the text of the pdf, the marker is: it shows that a skill belongs to the skill group above it */
+.section.skill-matrix .matrix-row .group-marker {
+	display: inline;
+	white-space: pre;
+}
+
+.section.skill-matrix .grouped-skills {
+	margin-left: 0.6em;
+}

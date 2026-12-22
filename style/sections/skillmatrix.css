@@ -15,6 +15,14 @@
 	margin-bottom: 0.2em;
 }
 
+/* the matrix is a list, shown without bullets */
+.section.skill-matrix .matrix-rows,
+.section.skill-matrix .grouped-skills {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
 .section.skill-matrix .matrix-rows {
 	columns: 3;
 	column-gap: 2em;
@@ -25,17 +33,32 @@
 	position: relative;
 	display: flex;
 	align-items: baseline;
-	gap: 0.6em;
+	gap: 0.3em;
 	padding-bottom: 3px;
 	margin-bottom: 2px;
 	break-inside: avoid;
 }
 
 .section.skill-matrix .matrix-row .skill {
-	flex: 1 1 auto;
+	flex: 0 1 auto;
 }
 
-/* the bar is drawn as an underline below the skill, its length shows the duration */
+/* dots that fill the room between the skill and its duration, the ones that do not fit are cut off,
+   they are only shown in print (print.css), on screen they just keep the duration at the end of the row */
+.section.skill-matrix .matrix-row .leader {
+	flex: 1 1 0;
+	min-width: 0;
+	overflow: hidden;
+	white-space: nowrap;
+	/* right to left, so the dots end right before the duration and the ones that do not fit are cut off next to the skill */
+	direction: rtl;
+	letter-spacing: 0.15em;
+	/* a colour and not an opacity: an element with opacity is written to the pdf after the rest of its row */
+	color: rgb(0 0 0 / 0.45);
+	visibility: hidden;
+}
+
+/* the bar is drawn as an underline below the skill, its length shows the duration, print.css hides it */
 .section.skill-matrix .matrix-row .bar {
 	position: absolute;
 	left: 0;
@@ -54,11 +77,35 @@
 }
 
 .section.skill-matrix .matrix-row .duration {
-	flex: 0 0 3em;
-	text-align: right;
+	/* as wide as its text, so the dots run up to it */
+	flex: 0 0 auto;
+}
+
+/* a skill group is kept together with its skills, which are indented under it */
+.section.skill-matrix .matrix-skill-group {
+	break-inside: avoid;
+}
+
+/* the header of a skill group only shows its name: the bar, the dots and the duration stay in the page,
+   but are not shown on screen or in print, only its skills have them */
+.section.skill-matrix .matrix-skill-group > .matrix-row .bar,
+.section.skill-matrix .matrix-skill-group > .matrix-row .leader,
+.section.skill-matrix .matrix-skill-group > .matrix-row .duration {
+	display: none;
+}
+
+.section.skill-matrix .grouped-skills {
+	margin-left: 1.2em;
+}
+
+/* the marker in front of a grouped skill is only shown in print (print.css) */
+.section.skill-matrix .matrix-row .group-marker {
+	display: none;
 }
 
 /* the paper look floats every div, the matrix needs regular block flow */
+.section.skill-matrix .matrix-skill-group,
+.section.skill-matrix .grouped-skills,
 .section.skill-matrix .matrix-group,
 .section.skill-matrix .matrix-group-name,
 .section.skill-matrix .matrix-rows,

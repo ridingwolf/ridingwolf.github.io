@@ -27,24 +27,59 @@ function formatSkillMatrix(matrix, metaData){
     // the bars stop at maximumRelevantNumberOfYears, everything above it gets a full bar
     const maximumMonths = durationSettings.maximumRelevantNumberOfYears > 0 ? durationSettings.maximumRelevantNumberOfYears * 12 : Infinity;
     const barMonths = months => Math.min(months, maximumMonths);
-    const longest = Math.max(1, ...Object.values(matrix).flat().map(({ months }) => barMonths(months)));
+    const longest = Math.max(1, ...Object.values(matrix).flat().flatMap(({ months, skills = [] }) => [months, ...skills.map(skill => skill.months)]).map(barMonths));
 
     // the skills in skillMatrix.hiddenSkills stay in the page, but are not shown on screen or in print
     const hiddenSkills = (((metaData || {}).skillMatrix || {}).hiddenSkills || []).map(name => name.toLowerCase());
     const isHidden = name => hiddenSkills.includes(name.toLowerCase());
 
+    // the dots are real text, so a parser reading the page or the pdf connects a skill to its duration
+    const leader = createHtmlTag('span', '.'.repeat(80), { class: 'leader' });
+
+    // the name of the skill, safe to use as the value of an attribute
+    const toAttributeValue = name => name.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+
+    // real text like the dots, it is only shown in print: without it nothing in the text of the pdf
+    // tells a parser that a skill belongs to the skill group above it
+    const groupMarker = createHtmlTag('span', '- ', { class: 'group-marker' });
+
+    // the matrix is a list, with the skills of a skill group as a list inside its item,
+    // so the grouping is part of the structure of the page and of the tags in the pdf.
+    // a skill that is listed under a skill group, also gets the name of that skill group as its skill group
+    const formatRow = ({ name, months }, { skillGroup, tag = 'li' } = {}) => createHtmlTag(
+        tag,
+        (skillGroup ? groupMarker : '') +
+        createHtmlTag('span', name, { class: 'skill' }) +
+        leader +
+        createHtmlTag(
+            'span',
+            createHtmlTag('span', '', { style: `width: ${Math.round(barMonths(months) / longest * 100)}%` }),
+            { class: 'bar' }) +
+        createHtmlTag('span', formatSkillDuration(months, durationSettings), {
+            class: 'duration',
+            'data-duration-for-skill': toAttributeValue(name),
+            ...(skillGroup ? { 'data-skill-group': toAttributeValue(skillGroup) } : {}),
+        }),
+        { class: isHidden(name) ? 'matrix-row hidden-skill' : 'matrix-row' }
+    );
+
+    // the skills of a skill group are listed right under it
+    const formatSkill = skill => skill.skills
+        ? createHtmlTag(
+            'li',
+            formatRow(skill, { tag: 'div' }) +
+            createHtmlTag(
+                'ul',
+                createElements(skill.skills, relatedSkill => formatRow(relatedSkill, { skillGroup: skill.name })),
+                { class: 'grouped-skills' }),
+            { class: 'matrix-skill-group' })
+        : formatRow(skill);
+
     return createElements(matrix, group => createDiv(
         createDiv(group, { class: 'matrix-group-name' }) +
-        createDiv(
-            createElements(matrix[group], ({ name, months }) => createDiv(
-                createHtmlTag('span', name, { class: 'skill' }) +
-                createHtmlTag(
-                    'span',
-                    createHtmlTag('span', '', { style: `width: ${Math.round(barMonths(months) / longest * 100)}%` }),
-                    { class: 'bar' }) +
-                createHtmlTag('span', formatSkillDuration(months, durationSettings), { class: 'duration' }),
-                { class: isHidden(name) ? 'matrix-row hidden-skill' : 'matrix-row' }
-            )),
+        createHtmlTag(
+            'ul',
+            createElements(matrix[group], formatSkill),
             { class: 'matrix-rows' }
         ),
         { class: 'matrix-group' }
