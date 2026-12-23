@@ -52,6 +52,7 @@ There is no build step, no package manager and no framework. Keep it that way un
 | `add-job-from-email-to-trello` | Add a vacancy that arrived by email to that board. |
 | `order-trello-cards` | Put the cards in the New and prospecting lists of that board in order: by match percentage, then freelance first. |
 | `archive-no-longer-listed` | Check the vacancy links on that board, archive the cards whose vacancy is gone, and remove dead links from the others. |
+| `cleanup-board` | Run `archive-no-longer-listed` and then `order-trello-cards` on that board. |
 
 Each skill's `SKILL.md` holds its own rules. Read it before doing that kind of task.
 

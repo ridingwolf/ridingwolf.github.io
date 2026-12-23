@@ -1,6 +1,6 @@
 ---
 name: archive-no-longer-listed
-description: Check the vacancy links on the cards of the Job-search-2027 Trello board and archive the cards whose vacancy is no longer listed anywhere, with a black no-longer-listed label; a card that still has a working link only loses its dead links. Use whenever the user asks to clean up the board, to archive or remove dead, expired, closed, filled or no-longer-listed vacancies, or to check which cards or links on the board are still open.
+description: Check the vacancy links on the cards of the Job-search-2027 Trello board and archive the cards whose vacancy is no longer listed anywhere, with a black no-longer-listed label; a card that still has a working link only loses its dead links. Use whenever the user asks to archive or remove dead, expired, closed, filled or no-longer-listed vacancies, or to check which cards or links on the board are still open. For a general clean-up of the board, use cleanup-board.
 ---
 
 # Archive no longer listed

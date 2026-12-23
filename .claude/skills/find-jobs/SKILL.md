@@ -5,7 +5,16 @@ description: Search job boards for developer and tech lead vacancies (hybrid and
 
 # Find jobs
 
-Searches a fixed set of job sites for two profiles, developer and tech lead, returns a shortlist of vacancies with a percentage match for each, and adds the new ones as cards to the Job-search-2027 Trello board. The skill only reads listings. Apart from creating Trello cards (through the `add-new-job-to-trello` skill), it changes nothing: it does not apply, create accounts or alerts, or contact anyone, and it never types a password: where a sign-in helps (LinkedIn), the user signs in themselves.
+Searches a fixed set of job sites for two profiles, developer and tech lead, returns a shortlist of vacancies with a percentage match for each, and adds the new ones as cards to the Job-search-2027 Trello board. Before it searches, it cleans up that board. The skill only reads listings. Apart from changing Trello cards (cleaning up the board through the `cleanup-board` skill, and creating cards through the `add-new-job-to-trello` skill), it changes nothing: it does not apply, create accounts or alerts, or contact anyone, and it never types a password: where a sign-in helps (LinkedIn), the user signs in themselves.
+
+## First: clean up the board
+
+Start every search by following the `cleanup-board` skill (`../cleanup-board/SKILL.md`): it archives the cards whose vacancy is no longer listed, removes dead links from the others, and puts the `New` and `prospecting` lists in order. The search then checks for duplicates against a board that only holds open vacancies, and a vacancy that was taken down and posted again is recognised as a repost instead of being added as a second card.
+
+- Do the LinkedIn sign-in check of step 2 before the clean-up, because the clean-up reads LinkedIn listings too. When the user is not signed in, ask, and check the links of the other sites while waiting. When the sign-in does not come, the LinkedIn links stay unchecked, as `archive-no-longer-listed` describes; do not hold up the search for them.
+- A clean-up that could not be finished does not stop the search. Say in the report which part was not done.
+- Put the clean-up report at the top of the search report of step 4, under its own heading, and keep it short: the cards archived, the cards kept because of a repost, the dead links removed, what could not be checked, and the lists that were ordered.
+- Skip the clean-up only when the user says so for this search, or in the extended run of step 6, which follows a run that already did it.
 
 ## 1. Set up the search
 
