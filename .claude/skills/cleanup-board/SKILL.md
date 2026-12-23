@@ -15,12 +15,12 @@ Follow `../archive-no-longer-listed/SKILL.md`: check the vacancy links on the op
 
 ## 2. Order the cards
 
-Follow `../order-trello-cards/SKILL.md` for the lists `New` and `prospecting`.
+Follow `../order-board/SKILL.md` for the lists `New` and `prospecting`.
 
 This step comes second on purpose: archiving takes cards out of the lists, and ordering afterwards saves moving cards that are about to go. Read the board again for this step instead of using what step 1 read, because cards were archived and descriptions changed in between. The ordering only looks at the title and the labels, so it does not depend on the outcome of the link check: order the lists also when links could not be checked.
 
 ## 3. Report
 
-Give one report with the two parts under each other: first the report of `archive-no-longer-listed` (archived, kept because reposted, dead links removed, could not be checked), then the report of `order-trello-cards` (per list what was ordered). End with the board link.
+Give one report with the two parts under each other: first the report of `archive-no-longer-listed` (archived, kept because reposted, dead links removed, could not be checked), then the report of `order-board` (per list what was ordered). End with the board link.
 
 When step 1 could not be finished (for example the browser pane or a sign-in was missing), still do step 2 and say clearly which part of step 1 was not done. When the Trello connector is not available in the session, say that nothing was changed; do not fall back to another tool.

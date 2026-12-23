@@ -90,7 +90,7 @@ The cards hold only what the listing says plus the match and travel estimate. Do
 
 ## 5. Put created and changed cards in order
 
-Every list on the board is kept in one order, so the user reads the best matches first. The order is the one in `../order-trello-cards/SKILL.md`: the match percentage at the start of the card title, highest first; within the same percentage, cards with the `Freelance` label come first (also when they have `Payroll` as well). The percentage is not weighted: a 90% card without the label stands above an 85% freelance card.
+Every list on the board is kept in one order, so the user reads the best matches first. The order is the one in `../order-board/SKILL.md`: the match percentage at the start of the card title, highest first; within the same percentage, cards with the `Freelance` label come first (also when they have `Payroll` as well). The percentage is not weighted: a 90% card without the label stands above an 85% freelance card.
 
 After creating and updating cards, place every card that was created or changed in this run:
 

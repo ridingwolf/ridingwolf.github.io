@@ -1,9 +1,9 @@
 ---
-name: order-trello-cards
+name: order-board
 description: Put the cards in the New and prospecting lists of the Job-search-2027 Trello board in order, by match percentage and then freelance first. Use whenever the user asks to order, reorder, sort, re-sort or rank the cards or vacancies on Trello or "the board", or says the board or a list is out of order.
 ---
 
-# Order Trello cards
+# Order the board
 
 Sorts the cards of the Trello board **Job-search-2027** (`https://trello.com/b/d5G4xJqX/job-search-2027`), so the user reads the best matches first. The skill only moves cards inside their own list. It does not change a title, description or label, and it never moves a card to another list or archives one.
 

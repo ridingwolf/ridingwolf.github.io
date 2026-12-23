@@ -50,9 +50,9 @@ There is no build step, no package manager and no framework. Keep it that way un
 | `find-jobs` | Search job sites for vacancies that match the resumé and report a shortlist. |
 | `add-new-job-to-trello` | Add vacancies as cards to the job-search Trello board, without duplicates. |
 | `add-job-from-email-to-trello` | Add a vacancy that arrived by email to that board. |
-| `order-trello-cards` | Put the cards in the New and prospecting lists of that board in order: by match percentage, then freelance first. |
+| `order-board` | Put the cards in the New and prospecting lists of that board in order: by match percentage, then freelance first. |
 | `archive-no-longer-listed` | Check the vacancy links on that board, archive the cards whose vacancy is gone, and remove dead links from the others. |
-| `cleanup-board` | Run `archive-no-longer-listed` and then `order-trello-cards` on that board. |
+| `cleanup-board` | Run `archive-no-longer-listed` and then `order-board` on that board. |
 
 Each skill's `SKILL.md` holds its own rules. Read it before doing that kind of task.
 
