@@ -63,7 +63,7 @@ Add the Freelance or Payroll label when this agency offers a contract type the c
 
 When the email comes from an agency that is already on the card, the card needs no new line; report that it was already there.
 
-**Order in the list.** A card that was created or changed for an email is placed in its list by step 5 of `add-new-job-to-trello`: by match percentage, with extra weight for cards with the `Freelance` label. A card that needed no change stays where it is.
+**Order in the list.** A card that was created or changed for an email is placed in its list by step 5 of `add-new-job-to-trello`: by match percentage, and within the same percentage the cards with the `Freelance` label first. A card that needed no change stays where it is.
 
 ## 4. Report
 
