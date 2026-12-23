@@ -34,10 +34,11 @@ div {
 h1 {
 	text-align: center;
 	font-family: WolfcraftTitleFont;
-	color: var(--background-color);
+	/* a colour that is partly transparent and not an opacity: an element with opacity is written to the pdf
+	   after the rest of its page, so software reading the pdf gets the titles after the content */
+	color: color-mix(in srgb, var(--background-color) 80%, transparent);
 	font-weight: normal;
 	text-decoration: underline;
-	opacity: 0.8;
 }
 
 .section {
@@ -52,18 +53,20 @@ h1 {
 	font-style: italic;
 	font-size: 1em;
 	font-weight: normal;
-	color: var(--background-color);
-	opacity: 0.8;
+	/* a colour that is partly transparent and not an opacity: an element with opacity is written to the pdf
+	   after the rest of its page, so software reading the pdf gets the titles after the content */
+	color: color-mix(in srgb, var(--background-color) 80%, transparent);
 }
 
 .section h2 a {
 	text-decoration: none;
-	color: var(--background-color);
+	color: inherit;
 }
 
 .section h2 a svg.icon {
 	height: 1em;
 	fill: var(--background-color);
+	fill-opacity: 0.8;
 	margin-left: 0.5em;
 }
 

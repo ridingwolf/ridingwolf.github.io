@@ -59,3 +59,20 @@ svg.icon.printer {
 .section.skill-matrix .grouped-skills {
 	margin-left: 0.6em;
 }
+
+/* the content of a section floats and floats are written to the pdf before regular text: the titles float as well,
+   over the whole width, so software reading the pdf gets every title before its content */
+h1,
+.section h2 {
+	float: left;
+	width: 100%;
+}
+
+.section h2 {
+	width: calc(100% + 30px);
+}
+
+h1 + *,
+.section h2 + * {
+	clear: both;
+}

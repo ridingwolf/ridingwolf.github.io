@@ -30,7 +30,6 @@
 }
 
 .section.skill-matrix .matrix-row {
-	position: relative;
 	display: flex;
 	align-items: baseline;
 	gap: 0.3em;
