@@ -1,6 +1,6 @@
 ---
 name: find-jobs
-description: Search job boards for developer and tech lead vacancies (hybrid and on-site roles within 1 hour of home, and remote freelance roles in Europe) report a shortlist with a percentage match per job and links, and write the new vacancies as cards to the Job-search-2027 Trello board. Use whenever asked to find, search, look for or check jobs, vacancies, openings, freelance missions or remote opportunities, or "what's out there" for the CV owner, even when no specific site is named.
+description: Search job boards for developer and tech lead vacancies (hybrid and on-site roles within 1 h 15 of home, and remote freelance roles in Europe) report a shortlist with a percentage match per job and links, and write the new vacancies as cards to the Job-search-2027 Trello board. Use whenever asked to find, search, look for or check jobs, vacancies, openings, freelance missions or remote opportunities, or "what's out there" for the CV owner, even when no specific site is named.
 ---
 
 # Find jobs
@@ -24,7 +24,7 @@ Use the search terms as the keywords on each site. The Dutch and French terms ma
 
 From `Curriculum_vitae.json`, read two things only:
 
-- **Home location**: the town in `Personal summary` > `Address`, the starting point for the 1 hour travel rule on hybrid roles.
+- **Home location**: the town in `Personal summary` > `Address`, the starting point for the 1 h 15 travel rule on hybrid roles.
 - **Skills and experience**: technologies, methodologies and functions across the `Experience` entries. These are not search terms; they are the reference for the technology part of the percentage match.
 
 ### Which jobs qualify
@@ -34,21 +34,21 @@ A job qualifies only when it fits one of these three work arrangements:
 | Arrangement | Location | Contract |
 |---|---|---|
 | **Remote** (fully remote) | The employer or client is in Europe and accepts someone working from Belgium | Contract / freelance only |
-| **Hybrid** | The office is reachable from the home location within 1 hour, by train, car or motorbike, or it is in a whitelisted location | Contract / freelance or payroll |
-| **On-site** (no home working) | Same rule as hybrid: within 1 hour or in a whitelisted location | Contract / freelance or payroll |
+| **Hybrid** | The office is reachable from the home location within 1 h 15, by train, car or motorbike, or it is in a whitelisted location | Contract / freelance or payroll |
+| **On-site** (no home working) | Same rule as hybrid: within 1 h 15 or in a whitelisted location | Contract / freelance or payroll |
 
 On-site roles are kept because a nearby employer can be worth it without home working, and because the on-site tag on a job site is often a default the employer never changed. They are reported and labelled separately, so they are easy to tell apart from the hybrid ones. Call a job on-site only when the listing or the site's workplace tag says so; when the listing says nothing about home working, treat it as hybrid and write "hybrid not stated".
 
-What this leaves out: remote roles on payroll, remote roles for companies outside Europe, and hybrid or on-site roles further than 1 hour away that are not in a whitelisted location. Drop these, unless the request for this search says otherwise.
+What this leaves out: remote roles on payroll, remote roles for companies outside Europe, and hybrid or on-site roles further than 1 h 15 away that are not in a whitelisted location. Drop these, unless the request for this search says otherwise.
 
-For the 1 hour rule, one of the three modes being within the hour is enough. The modes are measured differently:
+For the 1 h 15 rule, one of the three modes being within the limit is enough. The modes are measured differently:
 
 - **Train**: count only the time on the train, from the station of the home location to the station nearest the office, including changes. Do not add the time to get to and from the stations.
 - **Car and motorbike**: estimate the door-to-door time from the home location to the office address in the listing, with normal commuting traffic rather than an empty road.
 
 **Whitelisted locations** always qualify for hybrid and on-site roles, whatever the travel time: Leuven. Still report the estimated travel time for these, and mark the job as "whitelisted" in the travel column so it is clear why it passed.
 
-Give the travel time and the mode it is based on for every hybrid and on-site job, also the ones that were dropped for distance when the user asks about them. When the estimate is close to the hour, or the listing only names a region, keep the job and mark the travel time as borderline or unknown instead of dropping it.
+Give the travel time and the mode it is based on for every hybrid and on-site job, also the ones that were dropped for distance when the user asks about them. When the estimate is close to the limit, or the listing only names a region, keep the job and mark the travel time as borderline or unknown instead of dropping it.
 
 Then apply anything the user said in the request (a region, a technology to move towards, a minimum rate, languages, a different arrangement). The request wins over these rules and over the CV where they differ. Do not stop to ask; state the rules and assumptions used in the report instead.
 
@@ -81,7 +81,7 @@ When any other site shows a CAPTCHA, a bot check or a sign-in wall, do not try t
 
 - **Deduplicate.** The same vacancy appears on several boards and through several recruiters. Merge on company + title, keep the most direct link (the employer's own page over an aggregator).
 - **Merge the same mission offered by different agencies.** Consultancies and recruiters often advertise one client mission at the same time. Treat listings as one vacancy when the client description, location, stack and role match, even though the agency and the title differ. Report it once, under the listing with the most detail, and keep the link of every agency, each with the agency name and what differs there (contract type, rate, start date): the agency decides the contract and the margin, so the user wants to choose which one to contact. When it is likely but not certain that two listings are the same mission, still merge them and say "appears to be the same mission".
-- **Apply the qualifying rules from step 1.** Sort each job into hybrid, on-site or remote and drop what fits none of them. A listing that says "remote" but asks for regular office days is hybrid, so it falls under the 1 hour rule.
+- **Apply the qualifying rules from step 1.** Sort each job into hybrid, on-site or remote and drop what fits none of them. A listing that says "remote" but asks for regular office days is hybrid, so it falls under the 1 h 15 rule.
 - **Check eligibility for remote roles.** Many "remote" listings are US-only or limited to specific countries. Keep a role only when the company is in Europe and the listing allows Belgium, the EU, EMEA or Europe. When the listing does not say, keep it and mark eligibility as unclear.
 - **Check the contract type.** Remote roles must be contract or freelance; when a remote listing does not state the contract type, keep it and mark it as unclear. Use the contract and freelance filters of the sites where they exist.
 - **Open the listing page of each shortlisted job** before reporting it. Confirm it is still open, and take the facts from the page itself: stack, location and remote policy, contract type, language requirements, salary or day rate when given. Search result snippets are often outdated or truncated.
@@ -109,12 +109,12 @@ Reply in the conversation with this structure. Aim for 10 to 15 jobs in total; f
 ## Job search <date>
 Searched for: <profiles and search terms, home location, any user preferences>
 
-### Hybrid (within 1 hour or whitelisted)
+### Hybrid (within 1 h 15 or whitelisted)
 | Match | Profile | Role | Company | Office location | Travel time and mode | Contract | Main gap | Posted | Link |
 
 <a job offered through several agencies is one row: name all agencies in the Company column and give one link per agency in the Link column>
 
-### On-site (within 1 hour or whitelisted)
+### On-site (within 1 h 15 or whitelisted)
 | Match | Profile | Role | Company | Office location | Travel time and mode | Contract | Main gap | Posted | Link |
 
 ### Remote (Europe, contract / freelance)
@@ -131,7 +131,7 @@ Dropped for travel time: <place (estimated time and mode, number of listings dro
 
 Leave out a section that has no results and say so in Coverage.
 
-Always fill in the "Dropped for travel time" line, in every report: list each place where one or more hybrid listings were dropped because it is more than 1 hour away, with the estimated travel time, the mode it is based on, and how many listings were dropped there, for example `Geel (about 1 h 15 by car, 1 listing), Kortrijk (about 1 h 05 by train, 3 listings)`. The travel times are estimates, and this list is how the user checks them and spots a place that should have passed or should be whitelisted. Include places dropped straight from a result list without opening the listing. When nothing was dropped for travel time, write "none".
+Always fill in the "Dropped for travel time" line, in every report: list each place where one or more hybrid listings were dropped because it is more than 1 h 15 away, with the estimated travel time, the mode it is based on, and how many listings were dropped there, for example `Geel (about 1 h 30 by car, 1 listing), Hasselt (about 1 h 25 by train, 3 listings)`. The travel times are estimates, and this list is how the user checks them and spots a place that should have passed or should be whitelisted. Include places dropped straight from a result list without opening the listing. When nothing was dropped for travel time, write "none".
 
 Do not save results inside this repository unless the user asks: it is published as a public website, and a job search is private. The Trello board in step 5 is where results are kept. When the user also wants a file, write it outside the repo or in a path covered by `.gitignore`.
 
