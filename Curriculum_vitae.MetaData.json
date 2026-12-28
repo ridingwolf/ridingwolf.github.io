@@ -30,7 +30,7 @@
 				".NET" : [".NET Framework", ".NET Core", "POS for .NET"],
 				"Web UI development" : ["Angular", "Blazor", "Vue.js", "NVelocity", "Spark View Engine", "HTML", "CSS", "React", "React Native"],
 				"Windows UI development" : ["WinForms", "WPF"],
-				"Data access" : ["NHibernate", "Dapper", "Entity Framework", "ADO.NET", "Stored procedures", "SQL Stream Store", "data streaming"],
+				"Data access" : ["NHibernate", "Dapper", "Entity Framework Core", "ADO.NET", "Stored procedures", "SQL Stream Store", "data streaming"],
 				"Databases" : ["MySQL", "MariaDB", "MS SQL"],
 				"Devops" : ["Azure DevOps", "Octopus Deploy", "TeamCity", "GitHub Actions"],
 				"Shells" : ["Bash", "fish shell", "PowerShell"],

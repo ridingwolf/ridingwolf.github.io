@@ -36,7 +36,7 @@
 			"Function" : "Developer (full stack)",
 			"Description headline" : "Maintaining and bridging the legacy platform with new functionality until the new platform is rolled out.",
 			"Description" : "Responsibilities include implementation of new features, improving performance, technical analysis. Moved deployment from Octopus Deploy to Azure DevOps using agentic AI.",
-			"Technologies" : [".NET Core", ".NET Framework", "C#", "WinForms", "Blazor", "Entity Framework", "Dapper", "Stored procedures", "MS SQL", "Octopus Deploy", "Azure DevOps"],
+			"Technologies" : [".NET Core", ".NET Framework", "C#", "WinForms", "Blazor", "Entity Framework Core", "Dapper", "Stored procedures", "MS SQL", "Octopus Deploy", "Azure DevOps"],
 			"Methodologies" : ["RESTful web services", "CI/CD", "devops", "agentic AI", "scrum", "dependency injection (DI)"]
 		},
 		{
@@ -56,7 +56,7 @@
 			"Function" : "Technical lead/Architect",
 			"Description headline" : "Digitalising the catalogue & management systems for employee trainings in the construction sector.",
 			"Description" : "Building a web platform that is accessible for registered companies, with backend integration for managing the content and integrating with existing applications. Responsibilities included supporting the team with technical and design decisions, mentoring less experienced team members, and contributing to the implementation of new features.",
-			"Technologies" : [".NET Core", "C#", "TypeScript", "Angular", "Entity Framework", "NServiceBus", "MS SQL", "Azure DevOps"],
+			"Technologies" : [".NET Core", "C#", "TypeScript", "Angular", "Entity Framework Core", "NServiceBus", "MS SQL", "Azure DevOps"],
 			"Methodologies" : ["RESTful web services", "CI/CD", "devops", "scrum", "coaching", "hexagonal architecture", "dependency injection (DI)"]
 		},
 		{
@@ -74,7 +74,7 @@
 			"Function" : "Developer",
 			"Description" : "Moving the 'building & address registry' from a single database with many services directly accessing the database, to a maintainable distributed event-sourced system with managed APIs.",
 			"Project source" : "https://github.com/search?q=topic%3Abase-registries&type=repositories",
-			"Technologies" : [".NET Core", "C#", "F#", "Vue.js", "Entity Framework", "SQL Stream Store", "MS SQL", "AWS", "Docker", "GitHub Actions", "data streaming"],
+			"Technologies" : [".NET Core", "C#", "F#", "Vue.js", "Entity Framework Core", "SQL Stream Store", "MS SQL", "AWS", "Docker", "GitHub Actions", "data streaming"],
 			"Methodologies" : ["event sourcing", "RESTful web services", "CI/CD", "devops", "scrum", "dependency injection (DI)"]
 		},
 		{
