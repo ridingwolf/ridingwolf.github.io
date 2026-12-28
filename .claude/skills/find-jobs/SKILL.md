@@ -136,11 +136,14 @@ Searched for: <profiles and search terms, home location, any user preferences>
 Searched: <sites>
 Not searched: <site, reason, search URL>
 Dropped for travel time: <place (estimated time and mode, number of listings dropped)>, ...
+Seen but not opened: <role, company, place, link to the listing>, ...
 ```
 
 Leave out a section that has no results and say so in Coverage.
 
 Always fill in the "Dropped for travel time" line, in every report: list each place where one or more hybrid listings were dropped because it is more than 1 h 15 away, with the estimated travel time, the mode it is based on, and how many listings were dropped there, for example `Geel (about 1 h 30 by car, 1 listing), Hasselt (about 1 h 25 by train, 3 listings)`. The travel times are estimates, and this list is how the user checks them and spots a place that should have passed or should be whitelisted. Include places dropped straight from a result list without opening the listing. When nothing was dropped for travel time, write "none".
+
+Open every listing that could qualify before reporting; "Seen but not opened" is only for the ones that could not be opened in this run (a rate limit, a bot check, a sign-in wall). Give each of them with a link to the listing itself, so the user can open it in one click, and say why it was not opened. When a site gives no link to a single listing, link the search that shows it. Leave the line out when there are none.
 
 Do not save results inside this repository unless the user asks: it is published as a public website, and a job search is private. The Trello board in step 5 is where results are kept. When the user also wants a file, write it outside the repo or in a path covered by `.gitignore`.
 
