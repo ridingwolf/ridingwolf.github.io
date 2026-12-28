@@ -15,18 +15,43 @@
 	clear: left;
 }
 
+/* the function always starts on its own line, also for an experience without domains */
+.section.experience .object .object-property:has(> .function) {
+	clear: left;
+}
+
 .section.experience .company,
 .section.experience .function {
 	font-weight: bold;
 }
 
-.section.experience .function::before {
-	content: "-";
-	padding: 0 0.5em;
+.section.experience .content:not(.company):not(.function):not(.period):not(.domains) {
+	margin: 0.2em 0.4em;
 }
 
-.section.experience .content:not(.company):not(.function):not(.period) {
-	margin: 0.2em 0.4em;
+/* the function starts at the same left edge as the description below it */
+.section.experience .content.function {
+	margin-left: 0.4em;
+}
+
+/* the domains follow the company on the same line, in italic and between upright square brackets */
+.section.experience .domains {
+	font-style: italic;
+	margin: 0 0.4em;
+}
+
+.section.experience .domains .simple-list .item:first-child::before {
+	content: '[';
+	font-style: normal;
+}
+
+.section.experience .domains .simple-list .item:last-child {
+	margin-right: 0;
+}
+
+.section.experience .domains .simple-list .item:last-child::after {
+	content: ']';
+	font-style: normal;
 }
 
 .section.experience .skills,

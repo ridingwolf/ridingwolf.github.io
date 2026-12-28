@@ -32,6 +32,7 @@
 		{
 			"Company" : "Wit-Gele Kruis (Oost-Vlaanderen)",
 			"Period" : "December 2025 - December 2026",
+			"Domains": ["home nursing", "finance"],
 			"Function" : "Developer (full stack)",
 			"Description headline" : "Maintaining and bridging the legacy platform with new functionality until the new platform is rolled out.",
 			"Description" : "Responsibilities include implementation of new features, improving performance, technical analysis. Moved deployment from Octopus Deploy to Azure DevOps using agentic AI.",
@@ -41,8 +42,9 @@
 		{
 			"Company" : "Sirus | Synersec",
 			"Period" : "May 2023 - March 2025",
+			"Domains": ["hospitality", "sectoral finance", "pensions"],
 			"Function" : "Developer (full stack)",
-			"Description headline" : "Expanding the web platform for managing sectorial premiums & pensions for the food industry.",
+			"Description headline" : "Expanding the web platform for managing sectoral premiums & pensions for the hospitality industry.",
 			"Description" : "Responsibilities included implementation of new features, improving performance, mentoring less experienced team members, validating and aligning business requests with the infrastructure.",
 			"Technologies" : [".NET Core", "C#", "TypeScript", "Angular", "NHibernate", "Dapper", "MediatR", "Rebus", "MS SQL", "Octopus Deploy", "Azure DevOps"],
 			"Methodologies" : ["RESTful web services", "CI/CD", "devops", "scrum", "kanban", "coaching"]
@@ -50,6 +52,7 @@
 		{
 			"Company" : "Sirus | Constructiv",
 			"Period" : "March 2022 - April 2023",
+			"Domains": ["construction", "training"],
 			"Function" : "Technical lead/Architect",
 			"Description headline" : "Digitalizing the catalog & management systems for employee trainings in the construction sector.",
 			"Description" : "Building a web platform that is accessible for registered companies, with backend integration for managing the content and integrating with existing applications. Responsibilities included supporting the team with technical and design decisions, mentoring less experienced team members, and contributing to the implementation of new features.",
@@ -59,6 +62,7 @@
 		{
 			"Company" : "Officient",
 			"Period" : "May 2021 - February 2022",
+			"Domains": ["HR"],
 			"Function" : "Tester/Coach",
 			"Description" : "Guarding the quality of the developed HR software, while helping the team streamline the processes to make delivering this quality maintainable.",
 			"Methodologies" : ["coaching"]
@@ -66,6 +70,7 @@
 		{
 			"Company" : "Informatie Vlaanderen",
 			"Period" : "March 2018 - March 2021",
+			"Domains": ["government", "public data", "geo data"],
 			"Function" : "Developer",
 			"Description" : "Moving the 'building & address registry' from a single database with many services directly accessing the database, to a maintainable distributed event-sourced system with managed APIs.",
 			"Project source" : "https://github.com/search?q=topic%3Abase-registries&type=repositories",
@@ -75,6 +80,7 @@
 		{
 			"Company" : "Small Town Heroes",
 			"Period" : "September 2017 - March 2018",
+			"Domains": ["media"],
 			"Function" : "Developer",
 			"Description" : "Building the new version of the 'Studio 100 Go' app and website.",
 			"Technologies" : ["Node.js", "JavaScript", "Objective-C", "Java (Android)", "React Native", "Docker"],
@@ -83,6 +89,7 @@
 		{
 			"Company" : "Aaltra",
 			"Period" : "November 2016 - September 2017",
+			"Domains": ["IoT", "energy", "food service"],
 			"Function" : "Developer (full stack)",
 			"Description" : "Creating a configuration tooling for Daikin heat-pump systems.",
 			"Technologies" : [".NET Framework", "C#", "JavaScript", "Swift", "Dapper", "MS SQL", "Less", "Grunt"],
@@ -91,17 +98,19 @@
 		{
 			"Company" : "iChoosr",
 			"Period" : "August 2011 - October 2016",
+			"Domains": ["group buying", "energy", "solar"],
 			"Function" : "Developer (full stack)",
-			"Description" : "Maintaining and expanding the Groupbuying platform with direct feedback from the business.",
+			"Description" : "Maintaining and expanding the group buying platform with direct feedback from the business.",
 			"Technologies" : [".NET Framework", "Node.js", "C#", "JavaScript", "NVelocity", "Spark View Engine", "Castle MonoRail (MVC)", "Castle Windsor (DI)", "NHibernate", "MySQL", "MariaDB", "Sass", "Rake", "TeamCity"],
 			"Methodologies" : ["RESTful web services", "CI/CD", "scrum", "coaching"]
 		},
 		{
 			"Company" : "MMPCS",
 			"Period" : "January 2010 - July 2011",
+			"Domains": ["retail"],
 			"Function" : "Junior Developer",
 			"Description" : "Backoffice & POS systems for B-segment retail.",
-			"Technologies" : [".NET Framework", "VB.NET", "C#", "WPF", "WinForms", "POS for .NET", "ADO.NET", "Stored procedures", "MS SQL"]
+			"Technologies" : [".NET Framework", "VB.NET", "C#", "WPF", "MVVM", "WinForms", "POS for .NET", "ADO.NET", "Stored procedures", "MS SQL"]
 		},
 		{
 			"Company" : "Ketten Wulf, Dep. Dyna Chains",
