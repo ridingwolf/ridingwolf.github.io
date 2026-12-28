@@ -29,8 +29,9 @@
 	margin: 0.2em 0.4em;
 }
 
-/* the function starts at the same left edge as the description below it */
+/* the function starts at the same left edge as the description below it, with some room above it */
 .section.experience .content.function {
+	margin-top: 0.3em;
 	margin-left: 0.4em;
 }
 
